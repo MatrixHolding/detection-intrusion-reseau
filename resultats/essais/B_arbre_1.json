@@ -1,0 +1,25 @@
+{
+ "epreuve": "B",
+ "modele": "arbre",
+ "graine": 1,
+ "reglage": {
+  "max_depth": 20
+ },
+ "secondes": 69.0,
+ "appris": 1250463,
+ "validation": {
+  "n": 414435,
+  "precision_moyenne": 0.9994123587056468,
+  "aire_roc": 0.9997804660552136,
+  "vp": 98960,
+  "fp": 56,
+  "fn": 59,
+  "vn": 315360,
+  "exactitude": 0.9997225137838261,
+  "precision": 0.9994344348388139,
+  "rappel": 0.9994041547581777,
+  "f1": 0.9994192945691418,
+  "taux_fausses_alertes": 0.0001775433078854592,
+  "mcc": 0.9992369967018763
+ }
+}

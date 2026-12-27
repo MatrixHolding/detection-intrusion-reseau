@@ -1,0 +1,25 @@
+{
+ "epreuve": "A",
+ "modele": "logistique",
+ "graine": 1,
+ "reglage": {
+  "C": 10.0
+ },
+ "secondes": 13.2,
+ "appris": 1252793,
+ "validation": {
+  "n": 417600,
+  "precision_moyenne": 0.999743160659027,
+  "aire_roc": 0.9999083379761802,
+  "vp": 100836,
+  "fp": 180,
+  "fn": 251,
+  "vn": 316333,
+  "exactitude": 0.9989679118773946,
+  "precision": 0.9982181040627227,
+  "rappel": 0.997516990315273,
+  "f1": 0.9978674240362587,
+  "taux_fausses_alertes": 0.0005686970203435562,
+  "mcc": 0.9971867508850174
+ }
+}

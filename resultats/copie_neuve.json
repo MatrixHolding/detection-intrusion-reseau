@@ -1,0 +1,11 @@
+{
+ "machine": "Darwin arm64",
+ "flux": 210295,
+ "ecarts": 0,
+ "exemples": [],
+ "tests": "171 passed, 6 skipped in 35.16s",
+ "secondes": 180,
+ "fausses_avant": 6,
+ "fausses_apres": 2,
+ "alertes_balayage": 1
+}

@@ -1,0 +1,15 @@
+{
+ "epreuve": "B",
+ "modele": "isolation",
+ "graine": 2,
+ "reglage": {
+  "echantillon": 4096
+ },
+ "secondes": 2.3,
+ "appris": 1250463,
+ "validation": {
+  "n": 414435,
+  "precision_moyenne": 0.6203483354438928,
+  "aire_roc": 0.8994875759973698
+ }
+}

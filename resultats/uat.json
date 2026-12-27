@@ -1,0 +1,66 @@
+{
+ "portes": [
+  {
+   "porte": "U1",
+   "nom": "Bibliographie",
+   "mesure": "17 DOI justes sur 17, 17 références citées sur 17",
+   "code": 0
+  },
+  {
+   "porte": "U2",
+   "nom": "Données",
+   "mesure": "5 028 001 flux recomptés dans quatre jeux, 0 perdu sans raison",
+   "code": 0
+  },
+  {
+   "porte": "U3",
+   "nom": "Fuites",
+   "mesure": "0 colonne interdite, aire ROC de 0,501 avec les étiquettes mélangées",
+   "code": 0
+  },
+  {
+   "porte": "U4",
+   "nom": "Parité des flux",
+   "mesure": "2 113 flux retrouvés sur 2 115, variable la moins fidèle égale à 99,9 %",
+   "code": 0
+  },
+  {
+   "porte": "U5",
+   "nom": "Modèles",
+   "mesure": "48 modèles relus, 0 écart entre deux passes, mêmes mesures que scikit-learn ; sur une autre machine, 2 écarts sur 11 413 valeurs",
+   "code": 0
+  },
+  {
+   "porte": "U6",
+   "nom": "Fausses alertes",
+   "mesure": "divisées par 1,4, borne basse 1,0, 0,85 point de rappel perdu, 2,7 (Botnet) pour la famille la plus touchée",
+   "code": 1
+  },
+  {
+   "porte": "U7",
+   "nom": "Bout en bout",
+   "mesure": "183 tests, dont 24 dans un vrai navigateur, 0 raté, 0 sauté",
+   "code": 0
+  },
+  {
+   "porte": "U8",
+   "nom": "Rapport",
+   "mesure": "54 pages, 0 chiffre tapé à la main, 0 référence cassée",
+   "code": 0
+  },
+  {
+   "porte": "U9",
+   "nom": "Reproductible",
+   "mesure": "copie neuve installée et entraînée sur 210 295 flux, 0 écart entre deux passes",
+   "code": 0
+  },
+  {
+   "porte": "U10",
+   "nom": "Sabotages",
+   "mesure": "12 erreurs vues sur 12 glissées dans le code",
+   "code": 0
+  }
+ ],
+ "tests": 183,
+ "sabotages": 12
+}

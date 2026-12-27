@@ -1,0 +1,25 @@
+{
+ "epreuve": "B",
+ "modele": "foret",
+ "graine": 1,
+ "reglage": {
+  "min_samples_leaf": 5
+ },
+ "secondes": 78.9,
+ "appris": 1250463,
+ "validation": {
+  "n": 414435,
+  "precision_moyenne": 0.9999923557074342,
+  "aire_roc": 0.9999977694478289,
+  "vp": 98974,
+  "fp": 36,
+  "fn": 45,
+  "vn": 315380,
+  "exactitude": 0.9998045531868689,
+  "precision": 0.9996364003635997,
+  "rappel": 0.9995455417647118,
+  "f1": 0.99959096899949,
+  "taux_fausses_alertes": 0.00011413498364065234,
+  "mcc": 0.9994625707570656
+ }
+}

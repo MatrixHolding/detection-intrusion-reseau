@@ -1,0 +1,80 @@
+[
+ {
+  "nom": "Trafic normal",
+  "trames": 13490,
+  "secondes_lecture": 0.102,
+  "flux": 67,
+  "essais": 0,
+  "essais_signales": 0,
+  "normaux_signales": 0,
+  "alertes": 0,
+  "score_essais": null,
+  "familles": {}
+ },
+ {
+  "nom": "Balayage",
+  "trames": 15793,
+  "secondes_lecture": 0.207,
+  "flux": 1067,
+  "essais": 1000,
+  "essais_signales": 133,
+  "normaux_signales": 0,
+  "alertes": 1,
+  "score_essais": [
+   0.09220409393310547,
+   0.9304444193840027,
+   0.9998917579650879
+  ],
+  "familles": {
+   "Balayage": 133
+  }
+ },
+ {
+  "nom": "Mots de passe SSH",
+  "trames": 26815,
+  "secondes_lecture": 0.392,
+  "flux": 146,
+  "essais": 40,
+  "essais_signales": 0,
+  "normaux_signales": 0,
+  "alertes": 0,
+  "score_essais": [
+   1.0848045349121094e-05,
+   2.014636993408203e-05,
+   3.5762786865234375e-05
+  ],
+  "familles": {}
+ },
+ {
+  "nom": "HTTP lent, 8 s",
+  "trames": 14378,
+  "secondes_lecture": 0.125,
+  "flux": 107,
+  "essais": 40,
+  "essais_signales": 0,
+  "normaux_signales": 0,
+  "alertes": 0,
+  "score_essais": [
+   2.2649765014648438e-05,
+   3.719329833984375e-05,
+   4.673004150390625e-05
+  ],
+  "familles": {}
+ },
+ {
+  "nom": "HTTP lent, 15 s",
+  "trames": 29599,
+  "secondes_lecture": 0.279,
+  "flux": 209,
+  "essais": 80,
+  "essais_signales": 0,
+  "normaux_signales": 0,
+  "alertes": 0,
+  "score_essais": [
+   0.0005658268928527832,
+   0.0009807348251342773,
+   0.04221552610397339
+  ],
+  "familles": {}
+ }
+]

@@ -1,0 +1,970 @@
+{
+ "xgboost": {
+  "Balayage": {
+   "usuel": {
+    "trouvees": 52,
+    "n": 46168,
+    "intervalle": [
+     0.0008590777483079682,
+     0.0014765765265455715
+    ],
+    "fausses_par_heure": 0.2385262588231749
+   },
+   "budget": {
+    "trouvees": 72,
+    "n": 46168,
+    "intervalle": [
+     0.0012386818892714973,
+     0.0019633012721096098
+    ],
+    "fausses_par_heure": 0.7155787764695247
+   },
+   "un_pour_cent": {
+    "trouvees": 208,
+    "n": 46168,
+    "intervalle": [
+     0.003934262530364473,
+     0.005158757059404091
+    ],
+    "fausses_par_heure": 434.8333698346479
+   },
+   "aire_roc": 0.9584549559281071
+  },
+  "DoS": {
+   "usuel": {
+    "trouvees": 7,
+    "n": 34328,
+    "intervalle": [
+     9.878175747030034e-05,
+     0.00042089496603619825
+    ],
+    "fausses_par_heure": 1.1926312941158745
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 34328,
+    "intervalle": [
+     6.775505368256025e-21,
+     0.00011189201388736617
+    ],
+    "fausses_par_heure": 0.11926312941158745
+   },
+   "un_pour_cent": {
+    "trouvees": 32947,
+    "n": 34328,
+    "intervalle": [
+     0.9576398408727181,
+     0.9617981694013913
+    ],
+    "fausses_par_heure": 262.85593722313877
+   },
+   "aire_roc": 0.9962974809413282
+  },
+  "DDoS": {
+   "usuel": {
+    "trouvees": 8376,
+    "n": 19029,
+    "intervalle": [
+     0.43312996948682164,
+     0.44723471463460873
+    ],
+    "fausses_par_heure": 0.8348419058811122
+   },
+   "budget": {
+    "trouvees": 571,
+    "n": 19029,
+    "intervalle": [
+     0.027676070309936362,
+     0.03252731347575749
+    ],
+    "fausses_par_heure": 0.2385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 19029,
+    "n": 19029,
+    "intervalle": [
+     0.9997981668218276,
+     1.0
+    ],
+    "fausses_par_heure": 253.31488687021178
+   },
+   "aire_roc": 0.9999592611706383
+  },
+  "Force brute": {
+   "usuel": {
+    "trouvees": 0,
+    "n": 1388,
+    "intervalle": [
+     0.0,
+     0.0027599830834063557
+    ],
+    "fausses_par_heure": 0.5963156470579373
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 1388,
+    "intervalle": [
+     0.0,
+     0.0027599830834063557
+    ],
+    "fausses_par_heure": 0.2385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 66,
+    "n": 1388,
+    "intervalle": [
+     0.037549415164645696,
+     0.06004895569469032
+    ],
+    "fausses_par_heure": 192.60995399971375
+   },
+   "aire_roc": 0.9242319019531013
+  },
+  "Web": {
+   "usuel": {
+    "trouvees": 0,
+    "n": 22,
+    "intervalle": [
+     0.0,
+     0.14865487660514556
+    ],
+    "fausses_par_heure": 0.9541050352926996
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 22,
+    "intervalle": [
+     0.0,
+     0.14865487660514556
+    ],
+    "fausses_par_heure": 0.2385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 13,
+    "n": 22,
+    "intervalle": [
+     0.387348183298974,
+     0.7674418391364541
+    ],
+    "fausses_par_heure": 224.5724726820192
+   },
+   "aire_roc": 0.9933548316681817
+  },
+  "Botnet": {
+   "usuel": {
+    "trouvees": 0,
+    "n": 148,
+    "intervalle": [
+     0.0,
+     0.025299143656800017
+    ],
+    "fausses_par_heure": 0.9541050352926996
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 148,
+    "intervalle": [
+     0.0,
+     0.025299143656800017
+    ],
+    "fausses_par_heure": 0.2385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 113,
+    "n": 148,
+    "intervalle": [
+     0.6889316522923437,
+     0.8247620422669103
+    ],
+    "fausses_par_heure": 224.93026207025395
+   },
+   "aire_roc": 0.9940414313654918
+  },
+  "Infiltration": {
+   "usuel": {
+    "trouvees": 0,
+    "n": 8,
+    "intervalle": [
+     0.0,
+     0.3244075683414076
+    ],
+    "fausses_par_heure": 0.5963156470579373
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 8,
+    "intervalle": [
+     0.0,
+     0.3244075683414076
+    ],
+    "fausses_par_heure": 0.35778938823476236
+   },
+   "un_pour_cent": {
+    "trouvees": 2,
+    "n": 8,
+    "intervalle": [
+     0.07147921209795557,
+     0.5907245720727483
+    ],
+    "fausses_par_heure": 220.39826315261362
+   },
+   "aire_roc": 0.9855867810372336
+  },
+  "Heartbleed": {
+   "usuel": {
+    "trouvees": 0,
+    "n": 3,
+    "intervalle": [
+     0.0,
+     0.5614970356393196
+    ],
+    "fausses_par_heure": 0.9541050352926996
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 3,
+    "intervalle": [
+     0.0,
+     0.5614970356393196
+    ],
+    "fausses_par_heure": 0.2385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 3,
+    "n": 3,
+    "intervalle": [
+     0.4385029643606803,
+     1.0
+    ],
+    "fausses_par_heure": 219.32489498790935
+   },
+   "aire_roc": 0.9972723778230627
+  }
+ },
+ "foret": {
+  "Balayage": {
+   "usuel": {
+    "trouvees": 56,
+    "n": 46168,
+    "intervalle": [
+     0.0009342770960898294,
+     0.0015746429560692236
+    ],
+    "fausses_par_heure": 0.11926312941158745
+   },
+   "budget": {
+    "trouvees": 56,
+    "n": 46168,
+    "intervalle": [
+     0.0009342770960898294,
+     0.0015746429560692236
+    ],
+    "fausses_par_heure": 0.2385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 42719,
+    "n": 46168,
+    "intervalle": [
+     0.9228607854115531,
+     0.927657598936886
+    ],
+    "fausses_par_heure": 410.2651651758609
+   },
+   "aire_roc": 0.9933118448223319
+  },
+  "DoS": {
+   "usuel": {
+    "trouvees": 20,
+    "n": 34328,
+    "intervalle": [
+     0.00037720145594911854,
+     0.0008997897282786259
+    ],
+    "fausses_par_heure": 0.9541050352926996
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 34328,
+    "intervalle": [
+     6.775505368256025e-21,
+     0.00011189201388736617
+    ],
+    "fausses_par_heure": 0.2385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 33965,
+    "n": 34328,
+    "intervalle": [
+     0.9882874117189003,
+     0.9904541463255343
+    ],
+    "fausses_par_heure": 276.4519339760597
+   },
+   "aire_roc": 0.9981483412650045
+  },
+  "DDoS": {
+   "usuel": {
+    "trouvees": 18996,
+    "n": 19029,
+    "intervalle": [
+     0.9975656344179148,
+     0.9987648420885921
+    ],
+    "fausses_par_heure": 0.7155787764695247
+   },
+   "budget": {
+    "trouvees": 18967,
+    "n": 19029,
+    "intervalle": [
+     0.9958257626312221,
+     0.9974573496587904
+    ],
+    "fausses_par_heure": 0.4770525176463498
+   },
+   "un_pour_cent": {
+    "trouvees": 19029,
+    "n": 19029,
+    "intervalle": [
+     0.9997981668218276,
+     1.0
+    ],
+    "fausses_par_heure": 255.34236007020874
+   },
+   "aire_roc": 0.9999986896816775
+  },
+  "Force brute": {
+   "usuel": {
+    "trouvees": 0,
+    "n": 1388,
+    "intervalle": [
+     0.0,
+     0.0027599830834063557
+    ],
+    "fausses_par_heure": 0.8348419058811122
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 1388,
+    "intervalle": [
+     0.0,
+     0.0027599830834063557
+    ],
+    "fausses_par_heure": 0.2385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 795,
+    "n": 1388,
+    "intervalle": [
+     0.5465768525692578,
+     0.5985546196333011
+    ],
+    "fausses_par_heure": 243.89309964669636
+   },
+   "aire_roc": 0.8151780233041389
+  },
+  "Web": {
+   "usuel": {
+    "trouvees": 0,
+    "n": 22,
+    "intervalle": [
+     0.0,
+     0.14865487660514556
+    ],
+    "fausses_par_heure": 1.1926312941158745
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 22,
+    "intervalle": [
+     0.0,
+     0.14865487660514556
+    ],
+    "fausses_par_heure": 0.2385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 22,
+    "n": 22,
+    "intervalle": [
+     0.8513451233948545,
+     1.0
+    ],
+    "fausses_par_heure": 256.29646510550145
+   },
+   "aire_roc": 0.9949462398019339
+  },
+  "Botnet": {
+   "usuel": {
+    "trouvees": 0,
+    "n": 148,
+    "intervalle": [
+     0.0,
+     0.025299143656800017
+    ],
+    "fausses_par_heure": 1.0733681647042872
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 148,
+    "intervalle": [
+     0.0,
+     0.025299143656800017
+    ],
+    "fausses_par_heure": 0.2385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 16,
+    "n": 148,
+    "intervalle": [
+     0.06764744336777716,
+     0.1683978313902553
+    ],
+    "fausses_par_heure": 255.10383381138558
+   },
+   "aire_roc": 0.9909034881998249
+  },
+  "Infiltration": {
+   "usuel": {
+    "trouvees": 0,
+    "n": 8,
+    "intervalle": [
+     0.0,
+     0.3244075683414076
+    ],
+    "fausses_par_heure": 1.1926312941158745
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 8,
+    "intervalle": [
+     0.0,
+     0.3244075683414076
+    ],
+    "fausses_par_heure": 0.2385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 8,
+    "n": 8,
+    "intervalle": [
+     0.6755924316585925,
+     1.0
+    ],
+    "fausses_par_heure": 257.25057014079414
+   },
+   "aire_roc": 0.9983989700330158
+  },
+  "Heartbleed": {
+   "usuel": {
+    "trouvees": 0,
+    "n": 3,
+    "intervalle": [
+     0.0,
+     0.5614970356393196
+    ],
+    "fausses_par_heure": 0.9541050352926996
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 3,
+    "intervalle": [
+     0.0,
+     0.5614970356393196
+    ],
+    "fausses_par_heure": 0.2385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 3,
+    "n": 3,
+    "intervalle": [
+     0.4385029643606803,
+     1.0
+    ],
+    "fausses_par_heure": 252.36078183491907
+   },
+   "aire_roc": 0.9972660590072087
+  }
+ },
+ "isolation": {
+  "Balayage": {
+   "usuel": {
+    "trouvees": 3,
+    "n": 46168,
+    "intervalle": [
+     2.209932905247262e-05,
+     0.0001910491738085274
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 46168,
+    "intervalle": [
+     0.0,
+     8.319916988186495e-05
+    ],
+    "fausses_par_heure": 1.550420682350637
+   },
+   "un_pour_cent": {
+    "trouvees": 3,
+    "n": 46168,
+    "intervalle": [
+     2.209932905247262e-05,
+     0.0001910491738085274
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "aire_roc": 0.8420253532193838
+  },
+  "DoS": {
+   "usuel": {
+    "trouvees": 717,
+    "n": 34328,
+    "intervalle": [
+     0.019426704114338073,
+     0.022453993156251847
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 34328,
+    "intervalle": [
+     6.775505368256025e-21,
+     0.00011189201388736617
+    ],
+    "fausses_par_heure": 1.550420682350637
+   },
+   "un_pour_cent": {
+    "trouvees": 717,
+    "n": 34328,
+    "intervalle": [
+     0.019426704114338073,
+     0.022453993156251847
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "aire_roc": 0.9659884289059201
+  },
+  "DDoS": {
+   "usuel": {
+    "trouvees": 25,
+    "n": 19029,
+    "intervalle": [
+     0.0008900812023550308,
+     0.0019387900934846115
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 19029,
+    "intervalle": [
+     1.3549791806440629e-20,
+     0.00020183317817232485
+    ],
+    "fausses_par_heure": 1.550420682350637
+   },
+   "un_pour_cent": {
+    "trouvees": 25,
+    "n": 19029,
+    "intervalle": [
+     0.0008900812023550308,
+     0.0019387900934846115
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "aire_roc": 0.9697984050771176
+  },
+  "Force brute": {
+   "usuel": {
+    "trouvees": 2,
+    "n": 1388,
+    "intervalle": [
+     0.00039524181110661813,
+     0.005238631810964272
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 1388,
+    "intervalle": [
+     0.0,
+     0.0027599830834063557
+    ],
+    "fausses_par_heure": 1.550420682350637
+   },
+   "un_pour_cent": {
+    "trouvees": 2,
+    "n": 1388,
+    "intervalle": [
+     0.00039524181110661813,
+     0.005238631810964272
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "aire_roc": 0.8566179671704739
+  },
+  "Web": {
+   "usuel": {
+    "trouvees": 3,
+    "n": 22,
+    "intervalle": [
+     0.04749003676945512,
+     0.33334987348883255
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 22,
+    "intervalle": [
+     0.0,
+     0.14865487660514556
+    ],
+    "fausses_par_heure": 1.550420682350637
+   },
+   "un_pour_cent": {
+    "trouvees": 3,
+    "n": 22,
+    "intervalle": [
+     0.04749003676945512,
+     0.33334987348883255
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "aire_roc": 0.9587385633023281
+  },
+  "Botnet": {
+   "usuel": {
+    "trouvees": 10,
+    "n": 148,
+    "intervalle": [
+     0.037112220949802585,
+     0.11990325464526772
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 148,
+    "intervalle": [
+     0.0,
+     0.025299143656800017
+    ],
+    "fausses_par_heure": 1.550420682350637
+   },
+   "un_pour_cent": {
+    "trouvees": 10,
+    "n": 148,
+    "intervalle": [
+     0.037112220949802585,
+     0.11990325464526772
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "aire_roc": 0.632668342006762
+  },
+  "Infiltration": {
+   "usuel": {
+    "trouvees": 2,
+    "n": 8,
+    "intervalle": [
+     0.07147921209795557,
+     0.5907245720727483
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 8,
+    "intervalle": [
+     0.0,
+     0.3244075683414076
+    ],
+    "fausses_par_heure": 1.550420682350637
+   },
+   "un_pour_cent": {
+    "trouvees": 2,
+    "n": 8,
+    "intervalle": [
+     0.07147921209795557,
+     0.5907245720727483
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "aire_roc": 0.9860990000473911
+  },
+  "Heartbleed": {
+   "usuel": {
+    "trouvees": 3,
+    "n": 3,
+    "intervalle": [
+     0.4385029643606803,
+     1.0
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 3,
+    "intervalle": [
+     0.0,
+     0.5614970356393196
+    ],
+    "fausses_par_heure": 1.550420682350637
+   },
+   "un_pour_cent": {
+    "trouvees": 3,
+    "n": 3,
+    "intervalle": [
+     0.4385029643606803,
+     1.0
+    ],
+    "fausses_par_heure": 375.9173839053237
+   },
+   "aire_roc": 0.9997082813347445
+  }
+ },
+ "autoencodeur": {
+  "Balayage": {
+   "usuel": {
+    "trouvees": 45688,
+    "n": 46168,
+    "intervalle": [
+     0.9886363478979685,
+     0.990488559655488
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "budget": {
+    "trouvees": 10,
+    "n": 46168,
+    "intervalle": [
+     0.00011766104832491869,
+     0.0003987025648207299
+    ],
+    "fausses_par_heure": 2.385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 45688,
+    "n": 46168,
+    "intervalle": [
+     0.9886363478979685,
+     0.990488559655488
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "aire_roc": 0.9959594465603107
+  },
+  "DoS": {
+   "usuel": {
+    "trouvees": 1684,
+    "n": 34328,
+    "intervalle": [
+     0.04682139243319211,
+     0.051391849723355094
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 34328,
+    "intervalle": [
+     6.775505368256025e-21,
+     0.00011189201388736617
+    ],
+    "fausses_par_heure": 2.385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 1684,
+    "n": 34328,
+    "intervalle": [
+     0.04682139243319211,
+     0.051391849723355094
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "aire_roc": 0.9524236099101194
+  },
+  "DDoS": {
+   "usuel": {
+    "trouvees": 266,
+    "n": 19029,
+    "intervalle": [
+     0.012405968524524242,
+     0.015747550225628338
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 19029,
+    "intervalle": [
+     1.3549791806440629e-20,
+     0.00020183317817232485
+    ],
+    "fausses_par_heure": 2.385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 266,
+    "n": 19029,
+    "intervalle": [
+     0.012405968524524242,
+     0.015747550225628338
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "aire_roc": 0.978756467765567
+  },
+  "Force brute": {
+   "usuel": {
+    "trouvees": 0,
+    "n": 1388,
+    "intervalle": [
+     0.0,
+     0.0027599830834063557
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 1388,
+    "intervalle": [
+     0.0,
+     0.0027599830834063557
+    ],
+    "fausses_par_heure": 2.385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 0,
+    "n": 1388,
+    "intervalle": [
+     0.0,
+     0.0027599830834063557
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "aire_roc": 0.8606564302760326
+  },
+  "Web": {
+   "usuel": {
+    "trouvees": 0,
+    "n": 22,
+    "intervalle": [
+     0.0,
+     0.14865487660514556
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 22,
+    "intervalle": [
+     0.0,
+     0.14865487660514556
+    ],
+    "fausses_par_heure": 2.385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 0,
+    "n": 22,
+    "intervalle": [
+     0.0,
+     0.14865487660514556
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "aire_roc": 0.9223963247469242
+  },
+  "Botnet": {
+   "usuel": {
+    "trouvees": 10,
+    "n": 148,
+    "intervalle": [
+     0.037112220949802585,
+     0.11990325464526772
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 148,
+    "intervalle": [
+     0.0,
+     0.025299143656800017
+    ],
+    "fausses_par_heure": 2.385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 10,
+    "n": 148,
+    "intervalle": [
+     0.037112220949802585,
+     0.11990325464526772
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "aire_roc": 0.7805329238057545
+  },
+  "Infiltration": {
+   "usuel": {
+    "trouvees": 8,
+    "n": 8,
+    "intervalle": [
+     0.6755924316585925,
+     1.0
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 8,
+    "intervalle": [
+     0.0,
+     0.3244075683414076
+    ],
+    "fausses_par_heure": 2.385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 8,
+    "n": 8,
+    "intervalle": [
+     0.6755924316585925,
+     1.0
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "aire_roc": 0.9994297268691847
+  },
+  "Heartbleed": {
+   "usuel": {
+    "trouvees": 3,
+    "n": 3,
+    "intervalle": [
+     0.4385029643606803,
+     1.0
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "budget": {
+    "trouvees": 0,
+    "n": 3,
+    "intervalle": [
+     0.0,
+     0.5614970356393196
+    ],
+    "fausses_par_heure": 2.385262588231749
+   },
+   "un_pour_cent": {
+    "trouvees": 3,
+    "n": 3,
+    "intervalle": [
+     0.4385029643606803,
+     1.0
+    ],
+    "fausses_par_heure": 293.148772093682
+   },
+   "aire_roc": 0.9986656767188495
+  }
+ }
+}

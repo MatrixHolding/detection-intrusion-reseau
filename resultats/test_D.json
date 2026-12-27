@@ -1,0 +1,782 @@
+{
+ "heures": 25.169746766666666,
+ "effectifs": {
+  "BENIGN": 2196653,
+  "FTP-BruteForce - Attempted": 193354,
+  "SSH-BruteForce": 94197,
+  "DoS GoldenEye": 22560,
+  "DoS Slowloris": 8490,
+  "DoS GoldenEye - Attempted": 4301,
+  "DoS Slowloris - Attempted": 2280
+ },
+ "modeles": {
+  "plancher": {
+   "aire_roc": 0.5,
+   "usuel": {
+    "seuil": 0.5,
+    "taux_fausses_alertes": 0.0,
+    "fausses_par_heure": 0.0,
+    "familles": {
+     "DoS GoldenEye": [
+      0,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      0,
+      4301
+     ],
+     "DoS Slowloris": [
+      0,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      0,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   },
+   "budget": {
+    "seuil": 0.24141378700733185,
+    "taux_fausses_alertes": 0.0,
+    "fausses_par_heure": 0.0,
+    "familles": {
+     "DoS GoldenEye": [
+      0,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      0,
+      4301
+     ],
+     "DoS Slowloris": [
+      0,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      0,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   },
+   "recale": {
+    "seuil": 0.24141378700733185,
+    "taux_fausses_alertes": 0.0,
+    "fausses_par_heure": 0.0,
+    "familles": {
+     "DoS GoldenEye": [
+      0,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      0,
+      4301
+     ],
+     "DoS Slowloris": [
+      0,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      0,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   }
+  },
+  "logistique": {
+   "aire_roc": 0.9332479909543429,
+   "usuel": {
+    "seuil": 0.5,
+    "taux_fausses_alertes": 0.02349255890666391,
+    "fausses_par_heure": 10251.39435815513,
+    "familles": {
+     "DoS GoldenEye": [
+      10867,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      645,
+      4301
+     ],
+     "DoS Slowloris": [
+      8387,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      46,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      193354,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   },
+   "budget": {
+    "seuil": 1.0,
+    "taux_fausses_alertes": 2.731428222846303e-06,
+    "fausses_par_heure": 1.1919071049109735,
+    "familles": {
+     "DoS GoldenEye": [
+      2,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      0,
+      4301
+     ],
+     "DoS Slowloris": [
+      3,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      64337,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   },
+   "recale": {
+    "seuil": 0.9999969005584717,
+    "taux_fausses_alertes": 2.1141071274801443e-05,
+    "fausses_par_heure": 8.84774452066627,
+    "familles": {
+     "DoS GoldenEye": [
+      57,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      1,
+      4301
+     ],
+     "DoS Slowloris": [
+      9,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      171505,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   }
+  },
+  "arbre": {
+   "aire_roc": 0.3200487323578343,
+   "usuel": {
+    "seuil": 0.5,
+    "taux_fausses_alertes": 0.0018332435755670103,
+    "fausses_par_heure": 799.968318579415,
+    "familles": {
+     "DoS GoldenEye": [
+      307,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      19,
+      4301
+     ],
+     "DoS Slowloris": [
+      5836,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      193354,
+      193354
+     ],
+     "SSH-BruteForce": [
+      17618,
+      94197
+     ]
+    }
+   },
+   "budget": {
+    "seuil": 1.0000001192092896,
+    "taux_fausses_alertes": 0.0,
+    "fausses_par_heure": 0.0,
+    "familles": {
+     "DoS GoldenEye": [
+      0,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      0,
+      4301
+     ],
+     "DoS Slowloris": [
+      0,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      0,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   },
+   "recale": {
+    "seuil": 1.0000001192092896,
+    "taux_fausses_alertes": 0.0,
+    "fausses_par_heure": 0.0,
+    "familles": {
+     "DoS GoldenEye": [
+      0,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      0,
+      4301
+     ],
+     "DoS Slowloris": [
+      0,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      0,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   }
+  },
+  "foret": {
+   "aire_roc": 0.9780454447954039,
+   "usuel": {
+    "seuil": 0.5,
+    "taux_fausses_alertes": 0.0009496265454762313,
+    "fausses_par_heure": 414.3863701407151,
+    "familles": {
+     "DoS GoldenEye": [
+      8,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      53,
+      4301
+     ],
+     "DoS Slowloris": [
+      8144,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      193354,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   },
+   "budget": {
+    "seuil": 0.6249572038650513,
+    "taux_fausses_alertes": 0.0009077446460592547,
+    "fausses_par_heure": 396.1104611987468,
+    "familles": {
+     "DoS GoldenEye": [
+      1,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      53,
+      4301
+     ],
+     "DoS Slowloris": [
+      8075,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      193354,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   },
+   "recale": {
+    "seuil": 0.9999929666519165,
+    "taux_fausses_alertes": 1.0312717695025092e-06,
+    "fausses_par_heure": 0.4315972936910375,
+    "familles": {
+     "DoS GoldenEye": [
+      0,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      0,
+      4301
+     ],
+     "DoS Slowloris": [
+      0,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      208,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   }
+  },
+  "xgboost": {
+   "aire_roc": 0.9580160070133756,
+   "usuel": {
+    "seuil": 0.5,
+    "taux_fausses_alertes": 0.0008631313184194317,
+    "fausses_par_heure": 376.6426451518676,
+    "familles": {
+     "DoS GoldenEye": [
+      36,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      53,
+      4301
+     ],
+     "DoS Slowloris": [
+      7871,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      193354,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   },
+   "budget": {
+    "seuil": 0.9876851439476013,
+    "taux_fausses_alertes": 0.0007329332397970913,
+    "fausses_par_heure": 319.82840648444454,
+    "familles": {
+     "DoS GoldenEye": [
+      1,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      53,
+      4301
+     ],
+     "DoS Slowloris": [
+      266,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      193354,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   },
+   "recale": {
+    "seuil": 0.9999911785125732,
+    "taux_fausses_alertes": 0.0,
+    "fausses_par_heure": 0.0,
+    "familles": {
+     "DoS GoldenEye": [
+      0,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      0,
+      4301
+     ],
+     "DoS Slowloris": [
+      0,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      97,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   }
+  },
+  "neurones": {
+   "aire_roc": 0.9487610219018632,
+   "usuel": {
+    "seuil": 0.5,
+    "taux_fausses_alertes": 0.0009355141663248588,
+    "fausses_par_heure": 408.2281834320084,
+    "familles": {
+     "DoS GoldenEye": [
+      7486,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      57,
+      4301
+     ],
+     "DoS Slowloris": [
+      8241,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      193354,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   },
+   "budget": {
+    "seuil": 0.9997057318687439,
+    "taux_fausses_alertes": 0.0008672284607537012,
+    "fausses_par_heure": 378.43050580923403,
+    "familles": {
+     "DoS GoldenEye": [
+      866,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      53,
+      4301
+     ],
+     "DoS Slowloris": [
+      8106,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      193354,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   },
+   "recale": {
+    "seuil": 0.99998539686203,
+    "taux_fausses_alertes": 1.1859625349278858e-05,
+    "fausses_par_heure": 4.963368877446931,
+    "familles": {
+     "DoS GoldenEye": [
+      543,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      53,
+      4301
+     ],
+     "DoS Slowloris": [
+      2464,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      172311,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   }
+  },
+  "isolation": {
+   "aire_roc": 0.6548105172430166,
+   "usuel": {
+    "seuil": 0.5189562589231291,
+    "taux_fausses_alertes": 0.017525753953856162,
+    "fausses_par_heure": 7647.673287477109,
+    "familles": {
+     "DoS GoldenEye": [
+      907,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      53,
+      4301
+     ],
+     "DoS Slowloris": [
+      7291,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      0,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   },
+   "budget": {
+    "seuil": 0.7075862265964941,
+    "taux_fausses_alertes": 8.786094116822275e-05,
+    "fausses_par_heure": 38.33967854130298,
+    "familles": {
+     "DoS GoldenEye": [
+      0,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      0,
+      4301
+     ],
+     "DoS Slowloris": [
+      0,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      0,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   },
+   "recale": {
+    "seuil": 0.7391573636485805,
+    "taux_fausses_alertes": 2.8359973661319007e-05,
+    "fausses_par_heure": 11.868925576503532,
+    "familles": {
+     "DoS GoldenEye": [
+      0,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      0,
+      4301
+     ],
+     "DoS Slowloris": [
+      0,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      0,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   }
+  },
+  "autoencodeur": {
+   "aire_roc": 0.5029076785265317,
+   "usuel": {
+    "seuil": -0.9536592364311218,
+    "taux_fausses_alertes": 0.18317503948051878,
+    "fausses_par_heure": 79931.6742695397,
+    "familles": {
+     "DoS GoldenEye": [
+      840,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      57,
+      4301
+     ],
+     "DoS Slowloris": [
+      8003,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      48,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      193354,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   },
+   "budget": {
+    "seuil": -0.08689916133880615,
+    "taux_fausses_alertes": 0.009679271145693016,
+    "fausses_par_heure": 4223.721477436186,
+    "familles": {
+     "DoS GoldenEye": [
+      0,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      0,
+      4301
+     ],
+     "DoS Slowloris": [
+      0,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      0,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   },
+   "recale": {
+    "seuil": 0.39069217443466187,
+    "taux_fausses_alertes": 4.125087078010037e-06,
+    "fausses_par_heure": 1.72638917476415,
+    "familles": {
+     "DoS GoldenEye": [
+      0,
+      22560
+     ],
+     "DoS GoldenEye - Attempted": [
+      0,
+      4301
+     ],
+     "DoS Slowloris": [
+      0,
+      8490
+     ],
+     "DoS Slowloris - Attempted": [
+      0,
+      2280
+     ],
+     "FTP-BruteForce - Attempted": [
+      0,
+      193354
+     ],
+     "SSH-BruteForce": [
+      0,
+      94197
+     ]
+    }
+   }
+  }
+ }
+}

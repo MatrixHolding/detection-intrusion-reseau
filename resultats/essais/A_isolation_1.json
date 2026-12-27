@@ -1,0 +1,15 @@
+{
+ "epreuve": "A",
+ "modele": "isolation",
+ "graine": 1,
+ "reglage": {
+  "echantillon": 4096
+ },
+ "secondes": 1.6,
+ "appris": 1252793,
+ "validation": {
+  "n": 417600,
+  "precision_moyenne": 0.6028355298151429,
+  "aire_roc": 0.8844621217103898
+ }
+}

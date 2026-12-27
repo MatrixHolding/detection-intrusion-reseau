@@ -1,0 +1,86 @@
+[
+ {
+  "erreur": "Le port de destination revient dans les variables",
+  "fichier": "ids/variables.py",
+  "test": "tests/test_epreuves.py::test_aucune_adresse_ni_port_ni_date_dans_les_variables",
+  "code": 1,
+  "vue": true
+ },
+ {
+  "erreur": "Le RST ne termine plus un flux",
+  "fichier": "ids/flux.py",
+  "test": "tests/test_flux.py::test_rst_termine_le_flux_et_un_syn_en_ouvre_un_autre",
+  "code": 1,
+  "vue": true
+ },
+ {
+  "erreur": "L'entraînement et le test sont inversés",
+  "fichier": "ids/decoupage.py",
+  "test": "tests/test_decoupage.py::test_chronologique_sans_chevauchement",
+  "code": 1,
+  "vue": true
+ },
+ {
+  "erreur": "Le seuil est réglé sur le test",
+  "fichier": "ids/leviers.py",
+  "test": "tests/test_leviers.py::test_regler_ne_lit_que_la_validation",
+  "code": 1,
+  "vue": true
+ },
+ {
+  "erreur": "La mise à l'échelle est réapprise sur ce qu'elle juge",
+  "fichier": "ids/modeles.py",
+  "test": "tests/test_modeles.py::test_l_echelle_ne_connait_que_l_entrainement",
+  "code": 1,
+  "vue": true
+ },
+ {
+  "erreur": "Une capture tronquée passe pour complète",
+  "fichier": "ids/flux.py",
+  "test": "tests/test_flux.py::test_fichier_illisible_leve_une_erreur",
+  "code": 1,
+  "vue": true
+ },
+ {
+  "erreur": "Le délai d'un flux passe de 120 à 600 secondes",
+  "fichier": "ids/flux.py",
+  "test": "tests/test_flux.py::test_delai_de_120_secondes_coupe_et_garde_le_sens",
+  "code": 1,
+  "vue": true
+ },
+ {
+  "erreur": "Les détecteurs d'anomalies apprennent aussi sur les attaques",
+  "fichier": "ids/modeles.py",
+  "test": "tests/test_modeles.py::test_les_detecteurs_d_anomalies_ignorent_les_attaques",
+  "code": 1,
+  "vue": true
+ },
+ {
+  "erreur": "La précision est calculée comme un rappel",
+  "fichier": "ids/mesures.py",
+  "test": "tests/test_mesures.py::test_scores_egaux_a_sklearn",
+  "code": 1,
+  "vue": true
+ },
+ {
+  "erreur": "Le regroupement n'a plus de durée limite",
+  "fichier": "ids/seuils.py",
+  "test": "tests/test_seuils.py::test_grouper",
+  "code": 1,
+  "vue": true
+ },
+ {
+  "erreur": "Un modèle changé après l'ouverture du test est accepté",
+  "fichier": "ids/evaluer.py",
+  "test": "tests/test_evaluer.py::test_un_changement_apres_ouverture_ferme_le_test",
+  "code": 1,
+  "vue": true
+ },
+ {
+  "erreur": "Une capture illisible rend le code « aucune alerte »",
+  "fichier": "ids/cli.py",
+  "test": "tests/test_cli.py::test_codes_de_sortie",
+  "code": 1,
+  "vue": true
+ }
+]

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Détection d'intrusion réseau</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="page.css">
+<!-- VARIANCE 5 / MOTION 2 / DENSITY 7. SIGNATURE : la frise, où chaque attaque est une ligne surlignée du début à la fin. -->
+</head>
+<body>
+<header class="bande">
+  <div class="cadre depart">
+    <div>
+      <h1>Trouver les attaques dans une capture réseau</h1>
+      <form id="depot" class="depot">
+        <label for="fichier">Déposez ici un fichier .pcap ou .pcapng</label>
+        <input id="fichier" name="capture" type="file" accept=".pcap,.pcapng,.cap">
+        <button type="button" id="choisir">Choisir un fichier</button>
+        <p>Il reste sur cette machine.</p>
+      </form>
+    </div>
+    <div class="essais">
+      <section aria-labelledby="t-labo">
+        <h2 id="t-labo">Captures du labo</h2>
+        <div id="exemples" class="choix"></div>
+      </section>
+      <section aria-labelledby="t-jours">
+        <h2 id="t-jours">Journées de test, réponses connues</h2>
+        <div id="jours" class="choix"></div>
+      </section>
+    </div>
+  </div>
+</header>
+
+<main class="cadre">
+  <p id="etat" class="etat" role="status" hidden></p>
+  <p id="erreur" class="erreur" role="alert" hidden></p>
+
+  <article id="resultat" hidden>
+    <h2 id="titre-resultat" tabindex="-1"></h2>
+    <p id="phrase"></p>
+    <section id="frise" class="frise" aria-label="Frise de la capture"></section>
+    <div id="lecture" class="lecture">
+      <section aria-label="Alertes">
+        <div id="filtres" class="filtres"></div>
+        <p class="ordre">La plus sûre en premier</p>
+        <ol id="liste" class="liste"></ol>
+        <button type="button" id="suite" hidden></button>
+      </section>
+      <aside id="colonne"><section id="detail" class="detail" aria-live="polite" aria-label="Détail de l'alerte"></section></aside>
+    </div>
+  </article>
+
+  <section id="modele" class="modele" aria-labelledby="t-modele" hidden>
+    <h2 id="t-modele">Ce que vaut le modèle</h2>
+    <div id="mesures"></div>
+  </section>
+</main>
+<div id="bulle" class="bulle" hidden></div>
+<script type="module" src="page.js"></script>
+</body>
+</html>

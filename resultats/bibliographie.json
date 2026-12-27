@@ -1,0 +1,90 @@
+{
+ "lu_le": "2026-12-27",
+ "references": {
+  "vinayakumar2019": {
+   "doi": "10.1109/access.2019.2895334",
+   "titre_crossref": "Deep Learning Approach for Intelligent Intrusion Detection System",
+   "ecarts": []
+  },
+  "ferrag2020": {
+   "doi": "10.1016/j.jisa.2019.102419",
+   "titre_crossref": "Deep learning for cyber security intrusion detection: Approaches, datasets, and comparative study",
+   "ecarts": []
+  },
+  "khraisat2019": {
+   "doi": "10.1186/s42400-019-0038-7",
+   "titre_crossref": "Survey of intrusion detection systems: techniques, datasets and challenges",
+   "ecarts": []
+  },
+  "javaid2016": {
+   "doi": "10.4108/eai.3-12-2015.2262516",
+   "titre_crossref": "A Deep Learning Approach for Network Intrusion Detection System",
+   "ecarts": []
+  },
+  "ravi2022": {
+   "doi": "10.1016/j.compeleceng.2022.108156",
+   "titre_crossref": "Recurrent deep learning-based feature fusion ensemble meta-classifier approach for intelligent network intrusion detection system",
+   "ecarts": []
+  },
+  "sommer2010": {
+   "doi": "10.1109/sp.2010.25",
+   "titre_crossref": "Outside the Closed World: On Using Machine Learning for Network Intrusion Detection",
+   "ecarts": []
+  },
+  "axelsson2000": {
+   "doi": "10.1145/357830.357849",
+   "titre_crossref": "The base-rate fallacy and the difficulty of intrusion detection",
+   "ecarts": []
+  },
+  "tavallaee2009": {
+   "doi": "10.1109/cisda.2009.5356528",
+   "titre_crossref": "A detailed analysis of the KDD CUP 99 data set",
+   "ecarts": []
+  },
+  "moustafa2015": {
+   "doi": "10.1109/milcis.2015.7348942",
+   "titre_crossref": "UNSW-NB15: a comprehensive data set for network intrusion detection systems (UNSW-NB15 network data set)",
+   "ecarts": []
+  },
+  "sharafaldin2018": {
+   "doi": "10.5220/0006639801080116",
+   "titre_crossref": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization",
+   "ecarts": []
+  },
+  "engelen2021": {
+   "doi": "10.1109/spw53761.2021.00009",
+   "titre_crossref": "Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study",
+   "ecarts": []
+  },
+  "liu2022": {
+   "doi": "10.1109/cns56114.2022.9947235",
+   "titre_crossref": "Error Prevalence in NIDS datasets: A Case Study on CIC-IDS-2017 and CSE-CIC-IDS-2018",
+   "ecarts": []
+  },
+  "breiman2001": {
+   "doi": "10.1023/a:1010933404324",
+   "titre_crossref": "Random Forests",
+   "ecarts": []
+  },
+  "chen2016": {
+   "doi": "10.1145/2939672.2939785",
+   "titre_crossref": "XGBoost",
+   "ecarts": []
+  },
+  "liu2008": {
+   "doi": "10.1109/icdm.2008.17",
+   "titre_crossref": "Isolation Forest",
+   "ecarts": []
+  },
+  "ring2019": {
+   "doi": "10.1016/j.cose.2019.06.005",
+   "titre_crossref": "A survey of network-based intrusion detection data sets",
+   "ecarts": []
+  },
+  "denning1987": {
+   "doi": "10.1109/tse.1987.232894",
+   "titre_crossref": "An Intrusion-Detection Model",
+   "ecarts": []
+  }
+ }
+}

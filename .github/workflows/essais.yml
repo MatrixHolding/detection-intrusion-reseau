@@ -1,0 +1,23 @@
+# Installation et tests sur une machine neuve de chaque système.
+name: essais
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  essais:
+    name: ${{ matrix.systeme }}
+    runs-on: ${{ matrix.systeme }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        systeme: [windows-latest, ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --frozen
+      - run: uv run --frozen playwright install ${{ runner.os == 'Linux' && '--with-deps' || '' }} chromium
+      - run: uv run --frozen pytest

@@ -1,0 +1,41 @@
+{
+ "epreuve": "B",
+ "modele": "foret",
+ "graine": 0,
+ "reglage": {
+  "min_samples_leaf": 5
+ },
+ "secondes": 64.7,
+ "appris": 1250463,
+ "validation": {
+  "n": 414435,
+  "precision_moyenne": 0.9999921419286648,
+  "aire_roc": 0.9999977242700623,
+  "vp": 98973,
+  "fp": 35,
+  "fn": 46,
+  "vn": 315381,
+  "exactitude": 0.9998045531868689,
+  "precision": 0.9996464932126696,
+  "rappel": 0.9995354426928166,
+  "f1": 0.999590964868427,
+  "taux_fausses_alertes": 0.000110964567428412,
+  "mcc": 0.9994625679132643
+ },
+ "grille": [
+  {
+   "reglage": {
+    "min_samples_leaf": 1
+   },
+   "secondes": 99.0,
+   "precision_moyenne": 0.9999889973421974
+  },
+  {
+   "reglage": {
+    "min_samples_leaf": 5
+   },
+   "secondes": 64.7,
+   "precision_moyenne": 0.9999921419286648
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "epreuve": "A",
+ "modele": "neurones",
+ "graine": 2,
+ "reglage": {
+  "couches": [
+   256,
+   128,
+   64
+  ]
+ },
+ "secondes": 50.7,
+ "appris": 1252793,
+ "validation": {
+  "n": 417600,
+  "precision_moyenne": 0.9999348309130768,
+  "aire_roc": 0.9999527668546389,
+  "vp": 101024,
+  "fp": 24,
+  "fn": 63,
+  "vn": 316489,
+  "exactitude": 0.9997916666666666,
+  "precision": 0.9997624891140844,
+  "rappel": 0.9993767744616023,
+  "f1": 0.9995695945778812,
+  "taux_fausses_alertes": 7.582626937914082e-05,
+  "mcc": 0.9994322003163654
+ }
+}

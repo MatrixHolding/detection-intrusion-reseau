@@ -1,0 +1,25 @@
+{
+ "epreuve": "B",
+ "modele": "xgboost",
+ "graine": 2,
+ "reglage": {
+  "profondeur": 10
+ },
+ "secondes": 58.2,
+ "appris": 1250463,
+ "validation": {
+  "n": 414435,
+  "precision_moyenne": 0.9999976998862353,
+  "aire_roc": 0.9999993449864202,
+  "vp": 99007,
+  "fp": 34,
+  "fn": 12,
+  "vn": 315382,
+  "exactitude": 0.9998890055135304,
+  "precision": 0.9996567078280713,
+  "rappel": 0.9998788111372565,
+  "f1": 0.9997677471473291,
+  "taux_fausses_alertes": 0.00010779415121617166,
+  "mcc": 0.9996948356804264
+ }
+}

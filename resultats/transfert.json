@@ -1,0 +1,277 @@
+{
+ "ssh": {
+  "flux": {
+   "2017": 2961,
+   "2018": 94197,
+   "labo": 40
+  },
+  "medianes": {
+   "Flow Duration": {
+    "2017": 12122527.0,
+    "2018": 375297.0,
+    "labo": 9392550.0
+   },
+   "Bwd IAT Std": {
+    "2017": 774284.75,
+    "2018": 36017.6796875,
+    "labo": 1202425.75
+   },
+   "Fwd Packet Length Max": {
+    "2017": 640.0,
+    "2018": 640.0,
+    "labo": 1448.0
+   },
+   "Bwd Packet Length Max": {
+    "2017": 976.0,
+    "2018": 976.0,
+    "labo": 1448.0
+   },
+   "Bwd Init Win Bytes": {
+    "2017": 247.0,
+    "2018": 230.0,
+    "labo": 627.0
+   },
+   "FWD Init Win Bytes": {
+    "2017": 29200.0,
+    "2018": 26883.0,
+    "labo": 64240.0
+   }
+  },
+  "score_du_flux_median": {
+   "2017": 0.999900758266449,
+   "2018": 0.0011913776397705078,
+   "labo": 4.1961669921875e-05
+  },
+  "remplacements": {
+   "2018": [
+    {
+     "de": 375285.0,
+     "a": 12122398.0,
+     "score": 0.009030520915985107,
+     "variable": "Bwd IAT Total"
+    },
+    {
+     "de": 1.0,
+     "a": 1.5,
+     "score": 0.05041384696960449,
+     "variable": "Down/Up Ratio"
+    },
+    {
+     "de": 63.429473876953125,
+     "a": 1.8197602033615112,
+     "score": 0.26617759466171265,
+     "variable": "Fwd Packets/s"
+    },
+    {
+     "de": 36017.6796875,
+     "a": 774284.75,
+     "score": 0.568100094795227,
+     "variable": "Bwd IAT Std"
+    }
+   ],
+   "labo": [
+    {
+     "de": 627.0,
+     "a": 247.0,
+     "score": 0.00019937753677368164,
+     "variable": "Bwd Init Win Bytes"
+    },
+    {
+     "de": 196.11428833007812,
+     "a": 86.41818237304688,
+     "score": 0.0008779168128967285,
+     "variable": "Packet Length Mean"
+    },
+    {
+     "de": 64240.0,
+     "a": 29200.0,
+     "score": 0.004111230373382568,
+     "variable": "FWD Init Win Bytes"
+    },
+    {
+     "de": 1.058823585510254,
+     "a": 1.5,
+     "score": 0.016241729259490967,
+     "variable": "Down/Up Ratio"
+    },
+    {
+     "de": 181.0,
+     "a": 83.18181610107422,
+     "score": 0.07621389627456665,
+     "variable": "Bwd Packet Length Mean"
+    },
+    {
+     "de": 1448.0,
+     "a": 640.0,
+     "score": 0.264098584651947,
+     "variable": "Fwd Packet Length Max"
+    },
+    {
+     "de": 1448.0,
+     "a": 976.0,
+     "score": 0.6183944940567017,
+     "variable": "Bwd Packet Length Max"
+    }
+   ]
+  }
+ },
+ "rafales": {
+  "2017": {
+   "attaque_mediane": 50.0,
+   "normal_max": 2
+  },
+  "2018": {
+   "attaque_mediane": 1040.0
+  },
+  "labo": {
+   "attaque_mediane": 20.0,
+   "normal_max": 13
+  }
+ },
+ "fausses": {
+  "flux": 1896,
+  "balayage": 1893,
+  "refusees": 1828,
+  "externes": 1855,
+  "sources": 1498,
+  "cibles": 80,
+  "ports": {
+   "445": 1151,
+   "23": 284,
+   "80": 54,
+   "3389": 35
+  },
+  "nombre_ports": 169,
+  "par_etiquette": {
+   "BENIGN": {
+    "flux": 2196653,
+    "reference": 1896,
+    "sans_empreinte": 1984
+   },
+   "FTP-BruteForce - Attempted": {
+    "flux": 193354,
+    "reference": 193354,
+    "sans_empreinte": 193354
+   },
+   "SSH-BruteForce": {
+    "flux": 94197,
+    "reference": 0,
+    "sans_empreinte": 0
+   },
+   "DoS GoldenEye": {
+    "flux": 22560,
+    "reference": 36,
+    "sans_empreinte": 365
+   },
+   "DoS GoldenEye - Attempted": {
+    "flux": 4301,
+    "reference": 53,
+    "sans_empreinte": 53
+   },
+   "DoS Slowloris": {
+    "flux": 8490,
+    "reference": 7871,
+    "sans_empreinte": 8152
+   },
+   "DoS Slowloris - Attempted": {
+    "flux": 2280,
+    "reference": 0,
+    "sans_empreinte": 0
+   }
+  }
+ },
+ "elargi": {
+  "ajoutes": {
+   "Normal": 439329,
+   "Force brute": 94197,
+   "DoS": 31050
+  },
+  "captures": [
+   {
+    "nom": "Trafic normal",
+    "attaque": 0,
+    "normaux": 67,
+    "reference": {
+     "trouvees": 0,
+     "fausses": 0
+    },
+    "sans_empreinte": {
+     "trouvees": 0,
+     "fausses": 0
+    },
+    "elargi": {
+     "trouvees": 0,
+     "fausses": 0
+    }
+   },
+   {
+    "nom": "Balayage",
+    "attaque": 1000,
+    "normaux": 67,
+    "reference": {
+     "trouvees": 987,
+     "fausses": 0
+    },
+    "sans_empreinte": {
+     "trouvees": 989,
+     "fausses": 0
+    },
+    "elargi": {
+     "trouvees": 938,
+     "fausses": 0
+    }
+   },
+   {
+    "nom": "Mots de passe SSH",
+    "attaque": 40,
+    "normaux": 106,
+    "reference": {
+     "trouvees": 0,
+     "fausses": 0
+    },
+    "sans_empreinte": {
+     "trouvees": 0,
+     "fausses": 0
+    },
+    "elargi": {
+     "trouvees": 0,
+     "fausses": 0
+    }
+   },
+   {
+    "nom": "HTTP lent, 8 s",
+    "attaque": 40,
+    "normaux": 67,
+    "reference": {
+     "trouvees": 0,
+     "fausses": 0
+    },
+    "sans_empreinte": {
+     "trouvees": 0,
+     "fausses": 0
+    },
+    "elargi": {
+     "trouvees": 0,
+     "fausses": 0
+    }
+   },
+   {
+    "nom": "HTTP lent, 15 s",
+    "attaque": 80,
+    "normaux": 129,
+    "reference": {
+     "trouvees": 0,
+     "fausses": 0
+    },
+    "sans_empreinte": {
+     "trouvees": 0,
+     "fausses": 0
+    },
+    "elargi": {
+     "trouvees": 0,
+     "fausses": 0
+    }
+   }
+  ]
+ }
+}

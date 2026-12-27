@@ -1,0 +1,15 @@
+{
+ "epreuve": "A",
+ "modele": "autoencodeur",
+ "graine": 0,
+ "reglage": {
+  "goulot": 16
+ },
+ "secondes": 102.0,
+ "appris": 1252793,
+ "validation": {
+  "n": 417600,
+  "precision_moyenne": 0.8573475295952093,
+  "aire_roc": 0.9637128987840439
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "familles": [
+  {
+   "nom": "Balayage",
+   "trouves": 45583,
+   "total": 46168
+  },
+  {
+   "nom": "DoS",
+   "trouves": 33832,
+   "total": 34328
+  },
+  {
+   "nom": "DDoS",
+   "trouves": 19007,
+   "total": 19029
+  },
+  {
+   "nom": "Force brute",
+   "trouves": 1353,
+   "total": 1388
+  },
+  {
+   "nom": "Web",
+   "trouves": 17,
+   "total": 22
+  },
+  {
+   "nom": "Botnet",
+   "trouves": 144,
+   "total": 148
+  },
+  {
+   "nom": "Infiltration",
+   "trouves": 0,
+   "total": 8
+  },
+  {
+   "nom": "Heartbleed",
+   "trouves": 0,
+   "total": 3
+  }
+ ],
+ "phrases": [
+  "0,2 fausse alerte par heure de trafic normal, contre 0,4 avant réglage.",
+  "Mesuré sur 8,4 heures de CIC-IDS2017 gardées à part : 98,85 % des 101 094 flux d'attaque sont retrouvés.",
+  "Ces chiffres valent pour ce réseau et ces attaques. Sur un autre réseau ou devant une attaque nouvelle, le modèle en manque beaucoup plus : le rapport donne les mesures."
+ ]
+}

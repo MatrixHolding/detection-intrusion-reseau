@@ -1,0 +1,31 @@
+{
+ "epreuve": "B",
+ "modele": "autoencodeur",
+ "graine": 0,
+ "reglage": {
+  "goulot": 16
+ },
+ "secondes": 28.8,
+ "appris": 1250463,
+ "validation": {
+  "n": 414435,
+  "precision_moyenne": 0.8756907268903671,
+  "aire_roc": 0.9731080254481899
+ },
+ "grille": [
+  {
+   "reglage": {
+    "goulot": 8
+   },
+   "secondes": 61.9,
+   "precision_moyenne": 0.85857311205741
+  },
+  {
+   "reglage": {
+    "goulot": 16
+   },
+   "secondes": 28.8,
+   "precision_moyenne": 0.8756907268903671
+  }
+ ]
+}

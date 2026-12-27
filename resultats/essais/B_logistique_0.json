@@ -1,0 +1,48 @@
+{
+ "epreuve": "B",
+ "modele": "logistique",
+ "graine": 0,
+ "reglage": {
+  "C": 10.0
+ },
+ "secondes": 10.6,
+ "appris": 1250463,
+ "validation": {
+  "n": 414435,
+  "precision_moyenne": 0.9802856573002523,
+  "aire_roc": 0.9963646180716447,
+  "vp": 98843,
+  "fp": 1891,
+  "fn": 176,
+  "vn": 313525,
+  "exactitude": 0.9950124868797279,
+  "precision": 0.9812277880358171,
+  "rappel": 0.9982225633464284,
+  "f1": 0.989652220492308,
+  "taux_fausses_alertes": 0.005995257057346488,
+  "mcc": 0.9864300897701165
+ },
+ "grille": [
+  {
+   "reglage": {
+    "C": 0.1
+   },
+   "secondes": 40.0,
+   "precision_moyenne": 0.9719232325715783
+  },
+  {
+   "reglage": {
+    "C": 1.0
+   },
+   "secondes": 12.4,
+   "precision_moyenne": 0.976097008280782
+  },
+  {
+   "reglage": {
+    "C": 10.0
+   },
+   "secondes": 10.6,
+   "precision_moyenne": 0.9802856573002523
+  }
+ ]
+}

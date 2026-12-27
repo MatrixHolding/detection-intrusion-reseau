@@ -1,0 +1,92 @@
+{
+ "lundi": {
+  "attaques": 0,
+  "trouvees": 0,
+  "manquees": 0,
+  "fausses": 1,
+  "normaux": 74325,
+  "familles": {},
+  "alertes": 1,
+  "alertes_fausses": 1
+ },
+ "mardi": {
+  "attaques": 1388,
+  "trouvees": 1353,
+  "manquees": 35,
+  "fausses": 0,
+  "normaux": 63022,
+  "familles": {
+   "Force brute": [
+    1353,
+    1388
+   ]
+  },
+  "alertes": 24,
+  "alertes_fausses": 0
+ },
+ "mercredi": {
+  "attaques": 34331,
+  "trouvees": 33832,
+  "manquees": 499,
+  "fausses": 0,
+  "normaux": 63824,
+  "familles": {
+   "DoS": [
+    33832,
+    34328
+   ],
+   "Heartbleed": [
+    0,
+    3
+   ]
+  },
+  "alertes": 14,
+  "alertes_fausses": 0
+ },
+ "jeudi": {
+  "attaques": 14384,
+  "trouvees": 14344,
+  "manquees": 40,
+  "fausses": 0,
+  "normaux": 57635,
+  "familles": {
+   "Balayage": [
+    14327,
+    14354
+   ],
+   "Web": [
+    17,
+    22
+   ],
+   "Infiltration": [
+    0,
+    8
+   ]
+  },
+  "alertes": 21,
+  "alertes_fausses": 0
+ },
+ "vendredi": {
+  "attaques": 50991,
+  "trouvees": 50407,
+  "manquees": 584,
+  "fausses": 1,
+  "normaux": 57709,
+  "familles": {
+   "Balayage": [
+    31256,
+    31814
+   ],
+   "DDoS": [
+    19007,
+    19029
+   ],
+   "Botnet": [
+    144,
+    148
+   ]
+  },
+  "alertes": 60,
+  "alertes_fausses": 1
+ }
+}

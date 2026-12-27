@@ -1,0 +1,28 @@
+# Réseau fermé : aucun accès à Internet, aucun port ouvert sur la machine hôte.
+name: ids-sujet8-labo
+
+x-machine: &machine
+  image: ids-sujet8-labo
+  init: true
+  cap_add: [NET_ADMIN]  # couper le regroupement de paquets de la carte virtuelle (ethtool)
+
+services:
+  victime:
+    <<: *machine
+    build: .
+    command: sh /labo/victime.sh
+    volumes: ["./captures:/captures"]
+    networks: { labo: { ipv4_address: 10.88.0.10 } }
+  client:
+    <<: *machine
+    depends_on: [victime]
+    networks: { labo: { ipv4_address: 10.88.0.20 } }
+  essais:
+    <<: *machine
+    depends_on: [victime]
+    networks: { labo: { ipv4_address: 10.88.0.66 } }
+
+networks:
+  labo:
+    internal: true
+    ipam: { config: [{ subnet: 10.88.0.0/24 }] }

@@ -1,0 +1,6 @@
+.venv/
+donnees/
+livraison/
+journaux/
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,32 @@
+[
+ {
+  "fichier": "normal.pcap",
+  "nom": "Trafic normal",
+  "contenu": "pages, SSH et copies de fichiers",
+  "attaquant": null
+ },
+ {
+  "fichier": "balayage.pcap",
+  "nom": "Balayage",
+  "contenu": "1 000 ports essayés",
+  "attaquant": "10.88.0.66"
+ },
+ {
+  "fichier": "mots-de-passe.pcap",
+  "nom": "Mots de passe SSH",
+  "contenu": "120 essais faux",
+  "attaquant": "10.88.0.66"
+ },
+ {
+  "fichier": "http-lent-8s.pcap",
+  "nom": "HTTP lent, 8 s",
+  "contenu": "40 demandes jamais finies, une ligne toutes les 8 s",
+  "attaquant": "10.88.0.66"
+ },
+ {
+  "fichier": "http-lent-15s.pcap",
+  "nom": "HTTP lent, 15 s",
+  "contenu": "40 demandes jamais finies, une ligne toutes les 15 s",
+  "attaquant": "10.88.0.66"
+ }
+]

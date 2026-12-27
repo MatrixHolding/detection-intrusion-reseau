@@ -1,0 +1,48 @@
+{
+ "epreuve": "B",
+ "modele": "arbre",
+ "graine": 0,
+ "reglage": {
+  "max_depth": 20
+ },
+ "secondes": 49.3,
+ "appris": 1250463,
+ "validation": {
+  "n": 414435,
+  "precision_moyenne": 0.9994171153543003,
+  "aire_roc": 0.999764356435268,
+  "vp": 98958,
+  "fp": 72,
+  "fn": 61,
+  "vn": 315344,
+  "exactitude": 0.9996790811586859,
+  "precision": 0.9992729475916389,
+  "rappel": 0.9993839566143872,
+  "f1": 0.999328449020192,
+  "taux_fausses_alertes": 0.0002282699672813047,
+  "mcc": 0.999117615327165
+ },
+ "grille": [
+  {
+   "reglage": {
+    "max_depth": 10
+   },
+   "secondes": 28.5,
+   "precision_moyenne": 0.9970273549653151
+  },
+  {
+   "reglage": {
+    "max_depth": 20
+   },
+   "secondes": 49.3,
+   "precision_moyenne": 0.9994171153543003
+  },
+  {
+   "reglage": {
+    "max_depth": null
+   },
+   "secondes": 59.7,
+   "precision_moyenne": 0.9992520870040851
+  }
+ ]
+}

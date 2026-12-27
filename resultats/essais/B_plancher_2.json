@@ -1,0 +1,23 @@
+{
+ "epreuve": "B",
+ "modele": "plancher",
+ "graine": 2,
+ "reglage": {},
+ "secondes": 0.2,
+ "appris": 1250463,
+ "validation": {
+  "n": 414435,
+  "precision_moyenne": 0.23892528382014067,
+  "aire_roc": 0.5,
+  "vp": 0,
+  "fp": 0,
+  "fn": 99019,
+  "vn": 315416,
+  "exactitude": 0.7610747161798593,
+  "precision": 0.0,
+  "rappel": 0.0,
+  "f1": 0.0,
+  "taux_fausses_alertes": 0.0,
+  "mcc": 0.0
+ }
+}

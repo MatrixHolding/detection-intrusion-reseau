@@ -1,0 +1,21 @@
+{
+ "ecrit_le": "2026-12-27T01:11:00Z",
+ "objet": "Objectif 4 du sujet : réduire les faux positifs",
+ "reference": "XGBoost, le meilleur modèle de la validation, au seuil 0,5, sans regroupement",
+ "systeme": "les quatre leviers cumulés, réglés sur la validation : seuil de budget, normaux difficiles, double avis, regroupement",
+ "graine_jugee": 0,
+ "graines_de_stabilite": [1, 2],
+ "mesure": "fausses alertes par heure de trafic normal observé, sur le test de l'épreuve B (chronologique)",
+ "rapport_min": 2.0,
+ "borne_basse_95_min": 1.0,
+ "perte_de_rappel_max": 0.01,
+ "famille_effectif_min": 100,
+ "famille_perte_max": 0.05,
+ "auc_etiquettes_melangees": [0.48, 0.52],
+ "a_publier_dans_tous_les_cas": [
+  "le rapport au niveau des flux, sans regroupement",
+  "les graines 1 et 2",
+  "le rappel par famille avant et après",
+  "un critère manqué, écrit tel quel"
+ ]
+}

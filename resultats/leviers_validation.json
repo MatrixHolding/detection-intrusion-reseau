@@ -1,0 +1,780 @@
+{
+ "budget_par_heure": 1.0,
+ "score_difficile": 0.05,
+ "graines": {
+  "0": {
+   "avis_sans_borne": {
+    "reglage": {
+     "poids": 20,
+     "seuil": 0.978725790977478,
+     "seuil_sur": 0.999,
+     "etrangete_min": -2.174959182739258
+    },
+    "validation": {
+     "heures": 7.038985578888889,
+     "fausses": 6,
+     "fausses_par_heure": 0.8523955522788705,
+     "groupees": 6,
+     "groupees_par_heure": 0.8523955522788705,
+     "manquees": 55,
+     "rappel": 0.9994445510457589,
+     "rappel_par_famille": {
+      "Balayage": [
+       46136,
+       46163
+      ],
+      "DoS": [
+       33006,
+       33013
+      ],
+      "DDoS": [
+       18299,
+       18299
+      ],
+      "Force brute": [
+       1368,
+       1368
+      ],
+      "Web": [
+       16,
+       20
+      ],
+      "Botnet": [
+       139,
+       147
+      ],
+      "Infiltration": [
+       0,
+       7
+      ],
+      "Heartbleed": [
+       0,
+       2
+      ]
+     }
+    }
+   },
+   "manquees_par_poids": {
+    "1": 76,
+    "5": 61,
+    "20": 48
+   },
+   "etapes": {
+    "reference": {
+     "reglage": {
+      "poids": 1,
+      "seuil": 0.5
+     },
+     "validation": {
+      "heures": 7.038985578888889,
+      "fausses": 34,
+      "fausses_par_heure": 4.8302414629136,
+      "groupees": 30,
+      "groupees_par_heure": 4.261977761394353,
+      "manquees": 11,
+      "rappel": 0.9998889102091518,
+      "rappel_par_famille": {
+       "Balayage": [
+        46157,
+        46163
+       ],
+       "DoS": [
+        33013,
+        33013
+       ],
+       "DDoS": [
+        18299,
+        18299
+       ],
+       "Force brute": [
+        1368,
+        1368
+       ],
+       "Web": [
+        20,
+        20
+       ],
+       "Botnet": [
+        147,
+        147
+       ],
+       "Infiltration": [
+        3,
+        7
+       ],
+       "Heartbleed": [
+        1,
+        2
+       ]
+      }
+     }
+    },
+    "seuil": {
+     "reglage": {
+      "poids": 1,
+      "seuil": 0.9876851439476013
+     },
+     "validation": {
+      "heures": 7.038985578888889,
+      "fausses": 7,
+      "fausses_par_heure": 0.9944614776586823,
+      "groupees": 6,
+      "groupees_par_heure": 0.8523955522788705,
+      "manquees": 76,
+      "rappel": 0.9992324705359578,
+      "rappel_par_famille": {
+       "Balayage": [
+        46119,
+        46163
+       ],
+       "DoS": [
+        33001,
+        33013
+       ],
+       "DDoS": [
+        18299,
+        18299
+       ],
+       "Force brute": [
+        1368,
+        1368
+       ],
+       "Web": [
+        16,
+        20
+       ],
+       "Botnet": [
+        140,
+        147
+       ],
+       "Infiltration": [
+        0,
+        7
+       ],
+       "Heartbleed": [
+        0,
+        2
+       ]
+      }
+     }
+    },
+    "difficiles": {
+     "reglage": {
+      "poids": 20,
+      "seuil": 0.978725790977478
+     },
+     "validation": {
+      "heures": 7.038985578888889,
+      "fausses": 7,
+      "fausses_par_heure": 0.9944614776586823,
+      "groupees": 7,
+      "groupees_par_heure": 0.9944614776586823,
+      "manquees": 48,
+      "rappel": 0.999515244549026,
+      "rappel_par_famille": {
+       "Balayage": [
+        46139,
+        46163
+       ],
+       "DoS": [
+        33006,
+        33013
+       ],
+       "DDoS": [
+        18299,
+        18299
+       ],
+       "Force brute": [
+        1368,
+        1368
+       ],
+       "Web": [
+        16,
+        20
+       ],
+       "Botnet": [
+        143,
+        147
+       ],
+       "Infiltration": [
+        0,
+        7
+       ],
+       "Heartbleed": [
+        0,
+        2
+       ]
+      }
+     }
+    },
+    "avis": {
+     "reglage": {
+      "poids": 20,
+      "seuil": 0.978725790977478,
+      "seuil_sur": 0.978725790977478,
+      "etrangete_min": null
+     },
+     "validation": {
+      "heures": 7.038985578888889,
+      "fausses": 7,
+      "fausses_par_heure": 0.9944614776586823,
+      "groupees": 7,
+      "groupees_par_heure": 0.9944614776586823,
+      "manquees": 48,
+      "rappel": 0.999515244549026,
+      "rappel_par_famille": {
+       "Balayage": [
+        46139,
+        46163
+       ],
+       "DoS": [
+        33006,
+        33013
+       ],
+       "DDoS": [
+        18299,
+        18299
+       ],
+       "Force brute": [
+        1368,
+        1368
+       ],
+       "Web": [
+        16,
+        20
+       ],
+       "Botnet": [
+        143,
+        147
+       ],
+       "Infiltration": [
+        0,
+        7
+       ],
+       "Heartbleed": [
+        0,
+        2
+       ]
+      }
+     }
+    }
+   }
+  },
+  "1": {
+   "avis_sans_borne": {
+    "reglage": {
+     "poids": 5,
+     "seuil": 0.9568889737129211,
+     "seuil_sur": 0.999,
+     "etrangete_min": -2.1922402381896973
+    },
+    "validation": {
+     "heures": 7.038985578888889,
+     "fausses": 6,
+     "fausses_par_heure": 0.8523955522788705,
+     "groupees": 6,
+     "groupees_par_heure": 0.8523955522788705,
+     "manquees": 79,
+     "rappel": 0.9992021733202718,
+     "rappel_par_famille": {
+      "Balayage": [
+       46144,
+       46163
+      ],
+      "DoS": [
+       33005,
+       33013
+      ],
+      "DDoS": [
+       18299,
+       18299
+      ],
+      "Force brute": [
+       1368,
+       1368
+      ],
+      "Web": [
+       16,
+       20
+      ],
+      "Botnet": [
+       108,
+       147
+      ],
+      "Infiltration": [
+       0,
+       7
+      ],
+      "Heartbleed": [
+       0,
+       2
+      ]
+     }
+    }
+   },
+   "manquees_par_poids": {
+    "1": 40,
+    "5": 37,
+    "20": 72
+   },
+   "etapes": {
+    "reference": {
+     "reglage": {
+      "poids": 1,
+      "seuil": 0.5
+     },
+     "validation": {
+      "heures": 7.038985578888889,
+      "fausses": 37,
+      "fausses_par_heure": 5.2564392390530355,
+      "groupees": 33,
+      "groupees_par_heure": 4.688175537533788,
+      "manquees": 11,
+      "rappel": 0.9998889102091518,
+      "rappel_par_famille": {
+       "Balayage": [
+        46158,
+        46163
+       ],
+       "DoS": [
+        33013,
+        33013
+       ],
+       "DDoS": [
+        18299,
+        18299
+       ],
+       "Force brute": [
+        1368,
+        1368
+       ],
+       "Web": [
+        19,
+        20
+       ],
+       "Botnet": [
+        147,
+        147
+       ],
+       "Infiltration": [
+        3,
+        7
+       ],
+       "Heartbleed": [
+        1,
+        2
+       ]
+      }
+     }
+    },
+    "seuil": {
+     "reglage": {
+      "poids": 1,
+      "seuil": 0.9806361198425293
+     },
+     "validation": {
+      "heures": 7.038985578888889,
+      "fausses": 7,
+      "fausses_par_heure": 0.9944614776586823,
+      "groupees": 6,
+      "groupees_par_heure": 0.8523955522788705,
+      "manquees": 40,
+      "rappel": 0.9995960371241883,
+      "rappel_par_famille": {
+       "Balayage": [
+        46142,
+        46163
+       ],
+       "DoS": [
+        33007,
+        33013
+       ],
+       "DDoS": [
+        18299,
+        18299
+       ],
+       "Force brute": [
+        1368,
+        1368
+       ],
+       "Web": [
+        17,
+        20
+       ],
+       "Botnet": [
+        145,
+        147
+       ],
+       "Infiltration": [
+        0,
+        7
+       ],
+       "Heartbleed": [
+        1,
+        2
+       ]
+      }
+     }
+    },
+    "difficiles": {
+     "reglage": {
+      "poids": 5,
+      "seuil": 0.9568889737129211
+     },
+     "validation": {
+      "heures": 7.038985578888889,
+      "fausses": 7,
+      "fausses_par_heure": 0.9944614776586823,
+      "groupees": 7,
+      "groupees_par_heure": 0.9944614776586823,
+      "manquees": 37,
+      "rappel": 0.9996263343398741,
+      "rappel_par_famille": {
+       "Balayage": [
+        46147,
+        46163
+       ],
+       "DoS": [
+        33007,
+        33013
+       ],
+       "DDoS": [
+        18299,
+        18299
+       ],
+       "Force brute": [
+        1368,
+        1368
+       ],
+       "Web": [
+        16,
+        20
+       ],
+       "Botnet": [
+        145,
+        147
+       ],
+       "Infiltration": [
+        0,
+        7
+       ],
+       "Heartbleed": [
+        0,
+        2
+       ]
+      }
+     }
+    },
+    "avis": {
+     "reglage": {
+      "poids": 5,
+      "seuil": 0.9568889737129211,
+      "seuil_sur": 0.9568889737129211,
+      "etrangete_min": null
+     },
+     "validation": {
+      "heures": 7.038985578888889,
+      "fausses": 7,
+      "fausses_par_heure": 0.9944614776586823,
+      "groupees": 7,
+      "groupees_par_heure": 0.9944614776586823,
+      "manquees": 37,
+      "rappel": 0.9996263343398741,
+      "rappel_par_famille": {
+       "Balayage": [
+        46147,
+        46163
+       ],
+       "DoS": [
+        33007,
+        33013
+       ],
+       "DDoS": [
+        18299,
+        18299
+       ],
+       "Force brute": [
+        1368,
+        1368
+       ],
+       "Web": [
+        16,
+        20
+       ],
+       "Botnet": [
+        145,
+        147
+       ],
+       "Infiltration": [
+        0,
+        7
+       ],
+       "Heartbleed": [
+        0,
+        2
+       ]
+      }
+     }
+    }
+   }
+  },
+  "2": {
+   "avis_sans_borne": {
+    "reglage": {
+     "poids": 20,
+     "seuil": 0.9764221906661987,
+     "seuil_sur": 0.9764221906661987,
+     "etrangete_min": null
+    },
+    "validation": {
+     "heures": 7.038985578888889,
+     "fausses": 7,
+     "fausses_par_heure": 0.9944614776586823,
+     "groupees": 7,
+     "groupees_par_heure": 0.9944614776586823,
+     "manquees": 60,
+     "rappel": 0.9993940556862825,
+     "rappel_par_famille": {
+      "Balayage": [
+       46134,
+       46163
+      ],
+      "DoS": [
+       33004,
+       33013
+      ],
+      "DDoS": [
+       18299,
+       18299
+      ],
+      "Force brute": [
+       1368,
+       1368
+      ],
+      "Web": [
+       16,
+       20
+      ],
+      "Botnet": [
+       138,
+       147
+      ],
+      "Infiltration": [
+       0,
+       7
+      ],
+      "Heartbleed": [
+       0,
+       2
+      ]
+     }
+    }
+   },
+   "manquees_par_poids": {
+    "1": 97,
+    "5": 67,
+    "20": 60
+   },
+   "etapes": {
+    "reference": {
+     "reglage": {
+      "poids": 1,
+      "seuil": 0.5
+     },
+     "validation": {
+      "heures": 7.038985578888889,
+      "fausses": 34,
+      "fausses_par_heure": 4.8302414629136,
+      "groupees": 29,
+      "groupees_par_heure": 4.119911836014541,
+      "manquees": 12,
+      "rappel": 0.9998788111372565,
+      "rappel_par_famille": {
+       "Balayage": [
+        46156,
+        46163
+       ],
+       "DoS": [
+        33013,
+        33013
+       ],
+       "DDoS": [
+        18299,
+        18299
+       ],
+       "Force brute": [
+        1368,
+        1368
+       ],
+       "Web": [
+        20,
+        20
+       ],
+       "Botnet": [
+        147,
+        147
+       ],
+       "Infiltration": [
+        3,
+        7
+       ],
+       "Heartbleed": [
+        1,
+        2
+       ]
+      }
+     }
+    },
+    "seuil": {
+     "reglage": {
+      "poids": 1,
+      "seuil": 0.9926936626434326
+     },
+     "validation": {
+      "heures": 7.038985578888889,
+      "fausses": 7,
+      "fausses_par_heure": 0.9944614776586823,
+      "groupees": 6,
+      "groupees_par_heure": 0.8523955522788705,
+      "manquees": 97,
+      "rappel": 0.9990203900261566,
+      "rappel_par_famille": {
+       "Balayage": [
+        46102,
+        46163
+       ],
+       "DoS": [
+        33000,
+        33013
+       ],
+       "DDoS": [
+        18299,
+        18299
+       ],
+       "Force brute": [
+        1368,
+        1368
+       ],
+       "Web": [
+        17,
+        20
+       ],
+       "Botnet": [
+        136,
+        147
+       ],
+       "Infiltration": [
+        0,
+        7
+       ],
+       "Heartbleed": [
+        0,
+        2
+       ]
+      }
+     }
+    },
+    "difficiles": {
+     "reglage": {
+      "poids": 20,
+      "seuil": 0.9764221906661987
+     },
+     "validation": {
+      "heures": 7.038985578888889,
+      "fausses": 7,
+      "fausses_par_heure": 0.9944614776586823,
+      "groupees": 7,
+      "groupees_par_heure": 0.9944614776586823,
+      "manquees": 60,
+      "rappel": 0.9993940556862825,
+      "rappel_par_famille": {
+       "Balayage": [
+        46134,
+        46163
+       ],
+       "DoS": [
+        33004,
+        33013
+       ],
+       "DDoS": [
+        18299,
+        18299
+       ],
+       "Force brute": [
+        1368,
+        1368
+       ],
+       "Web": [
+        16,
+        20
+       ],
+       "Botnet": [
+        138,
+        147
+       ],
+       "Infiltration": [
+        0,
+        7
+       ],
+       "Heartbleed": [
+        0,
+        2
+       ]
+      }
+     }
+    },
+    "avis": {
+     "reglage": {
+      "poids": 20,
+      "seuil": 0.9764221906661987,
+      "seuil_sur": 0.9764221906661987,
+      "etrangete_min": null
+     },
+     "validation": {
+      "heures": 7.038985578888889,
+      "fausses": 7,
+      "fausses_par_heure": 0.9944614776586823,
+      "groupees": 7,
+      "groupees_par_heure": 0.9944614776586823,
+      "manquees": 60,
+      "rappel": 0.9993940556862825,
+      "rappel_par_famille": {
+       "Balayage": [
+        46134,
+        46163
+       ],
+       "DoS": [
+        33004,
+        33013
+       ],
+       "DDoS": [
+        18299,
+        18299
+       ],
+       "Force brute": [
+        1368,
+        1368
+       ],
+       "Web": [
+        16,
+        20
+       ],
+       "Botnet": [
+        138,
+        147
+       ],
+       "Infiltration": [
+        0,
+        7
+       ],
+       "Heartbleed": [
+        0,
+        2
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}
