@@ -6769,7 +6769,7 @@
   ]
  },
  "ouvertures": {
-  "valeur": "9",
+  "valeur": "10",
   "source": [
    "resultats/ouvertures.json",
    "resultats/verification.json"
@@ -6788,7 +6788,7 @@
   ]
  },
  "testsTotal": {
-  "valeur": "183",
+  "valeur": "216",
   "source": [
    "resultats/uat.json"
   ]

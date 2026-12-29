@@ -37,7 +37,7 @@ def mesurer(detecteur: Detecteur, capture: dict) -> dict:
     s = v["score"][essai]
     return {"nom": capture["nom"], "trames": bilan["trames"], "secondes_lecture": round(lecture, 3), "flux": len(df), "essais": int(essai.sum()),
             "essais_signales": int((v["alerte"] & essai).sum()), "normaux_signales": int((v["alerte"] & ~essai).sum()),
-            "alertes": len(detecteur.alertes(df, v, X)),
+            "alertes": detecteur.alertes(df, v, X)[1],
             "score_essais": [float(q) for q in np.quantile(s, (0, 0.5, 1))] if len(s) else None,
             "familles": dict(Counter(CLASSES[f] for f in v["famille"][v["alerte"]]))}
 

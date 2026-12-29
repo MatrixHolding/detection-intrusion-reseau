@@ -19,16 +19,18 @@ from __future__ import annotations
 import socket
 import struct
 from collections.abc import Iterable, Iterator
+from itertools import islice
 from typing import BinaryIO, NamedTuple
 
 DELAI_FLUX = 120_000_000
 DELAI_ACTIVITE = 5_000_000
+DATE_MAX = 1_000_000 << 32  # en 2106, la dernière date qu'un pcap sait écrire
 TCP, UDP, ICMP, SCTP, IGMP, ICMP6 = 6, 17, 1, 132, 2, 58
 FIN, SYN, RST, PSH, ACK, URG, ECE, CWR = 1, 2, 4, 8, 16, 32, 64, 128
 
 
 class CaptureIllisible(ValueError):
-    """Le fichier n'est pas une capture, ou il est abîmé. Jamais confondu avec « aucune alerte »."""
+    """Le fichier n'est pas une capture, il est abîmé, ou il est trop gros. Jamais confondu avec « aucune alerte »."""
 
 
 class Paquet(NamedTuple):
@@ -80,6 +82,10 @@ def lire_trames(f: BinaryIO) -> Iterator[tuple[int, int, bytes]]:
         lus += 1
 
 
+BLOC_MIN = {1: 20, 2: 32, 6: 32}  # interface, paquets : un bloc plus court n'a pas tous ses champs
+INTERFACES_MAX = 1 << 16
+
+
 def _lire_pcapng(f: BinaryIO) -> Iterator[tuple[int, int, bytes]]:
     boutisme, liens, unites, lus = "<", [], [], 0
     type_bloc = b"\x0a\x0d\x0d\x0a"
@@ -95,21 +101,23 @@ def _lire_pcapng(f: BinaryIO) -> Iterator[tuple[int, int, bytes]]:
             liens, unites, deja = [], [], 4
         else:
             deja = 0
-        longueur = struct.unpack(boutisme + "I", taille)[0]
-        if longueur % 4 or not 12 + deja <= longueur <= 1 << 25:
+        genre, longueur = struct.unpack(boutisme + "II", type_bloc + taille)
+        if longueur % 4 or not BLOC_MIN.get(genre, 12 + deja) <= longueur <= 1 << 25 or len(liens) > INTERFACES_MAX:
             raise CaptureIllisible(f"capture abîmée après {lus} paquets")
         corps = _lire(f, longueur - 8 - deja, lus)
         if corps[-4:] != taille:
             raise CaptureIllisible(f"capture abîmée après {lus} paquets")
-        genre = struct.unpack(boutisme + "I", type_bloc)[0]
         if genre == 1:
             liens.append(struct.unpack_from(boutisme + "H", corps)[0])
             unites.append(_resolution(corps[8:-4], boutisme))
-        elif genre == 6:
-            interface, haut, bas, prise = struct.unpack_from(boutisme + "IIII", corps)
+        elif genre in (2, 6):  # 2 : l'ancien bloc de paquet, où le numéro d'interface tient sur deux octets
+            interface, haut, bas, prise = struct.unpack_from(boutisme + ("HxxIII" if genre == 2 else "IIII"), corps)
             if interface >= len(liens) or prise > len(corps) - 24:
                 raise CaptureIllisible(f"capture abîmée après {lus} paquets")
-            yield ((haut << 32) | bas) * 1_000_000 // unites[interface], liens[interface], corps[20:20 + prise]
+            ts = ((haut << 32) | bas) * 1_000_000 // unites[interface]
+            if ts >= DATE_MAX:
+                raise CaptureIllisible(f"date impossible après {lus} paquets")
+            yield ts, liens[interface], corps[20:20 + prise]
             lus += 1
         elif genre == 3:
             raise CaptureIllisible("paquets sans horodatage : les durées ne peuvent pas être calculées")
@@ -124,6 +132,8 @@ def _resolution(options: bytes, boutisme: str) -> int:
         if code == 0:
             break
         if code == 9 and taille == 1:
+            if i + 4 == len(options):
+                raise CaptureIllisible("en-tête pcapng abîmé")
             v = options[i + 4]
             return 2 ** (v & 0x7F) if v & 0x80 else 10 ** v
         i += 4 + taille + (-taille % 4)
@@ -419,21 +429,28 @@ class Assembleur:
         return Flux(p, p.src, p.dst, p.sport, p.dport)
 
     def expirer(self, maintenant: int) -> list[Flux]:
-        """Écoute en direct : clôt ce qui est terminé ou trop vieux, sans attendre un paquet de plus."""
+        """Écoute en direct : clôt ce qui est terminé ou trop vieux, sans attendre un paquet de plus, même si l'horloge a reculé."""
         finis = [c for c, f in self.ouverts.items()
-                 if maintenant - f.debut > DELAI_FLUX or (f.etat == self.TERMINE and maintenant - f.dernier > DELAI_ACTIVITE)]
+                 if abs(maintenant - f.debut) > DELAI_FLUX or (f.etat == self.TERMINE and abs(maintenant - f.dernier) > DELAI_ACTIVITE)]
         return [self.ouverts.pop(c) for c in finis]
+
+    def alleger(self, n: int) -> list[Flux]:
+        """Écoute en direct, trop de flux à la fois : rend les n plus anciens sans attendre leur fin."""
+        return [self.ouverts.pop(c) for c in list(islice(self.ouverts, n))]
 
     def vider(self) -> list[Flux]:
         restants, self.ouverts = list(self.ouverts.values()), {}
         return restants
 
 
-def extraire(trames: Iterable[tuple[int, int, bytes]], bilan: dict | None = None) -> Iterator[Flux]:
-    """Tous les flux d'une capture. `bilan` reçoit le compte des trames lues et ignorées."""
+def extraire(trames: Iterable[tuple[int, int, bytes]], bilan: dict | None = None, limite: int | None = None) -> Iterator[Flux]:
+    """Tous les flux d'une capture. `bilan` reçoit le compte des trames lues et ignorées.
+
+    Au-delà de `limite` flux, la capture est refusée : un fichier fait pour cela remplirait la mémoire.
+    """
     bilan = {} if bilan is None else bilan
     bilan |= {"trames": 0, "sans_ip": 0, "debut": None, "fin": None}
-    assembleur = Assembleur()
+    assembleur, clos = Assembleur(), 0
     for ts, lien, octets in trames:
         bilan["trames"] += 1
         paquet = decoder(ts, lien, octets)
@@ -445,5 +462,9 @@ def extraire(trames: Iterable[tuple[int, int, bytes]], bilan: dict | None = None
         bilan["fin"] = ts
         fini = assembleur.ajouter(paquet)
         if fini is not None:
+            clos += 1
             yield fini
+        if limite is not None and clos + len(assembleur.ouverts) > limite:
+            maximum = f"{limite:,}".replace(",", " ")
+            raise CaptureIllisible(f"trop de flux pour une seule analyse (plus de {maximum}), à lire avec « ids ecouter »")
     yield from assembleur.vider()

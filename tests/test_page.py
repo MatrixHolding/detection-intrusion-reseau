@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from conftest import salve
-from fabrique import pcap
+from fabrique import connexion, pcap
 
 from ids.detecter import MODELE
 from ids.donnees import RACINE
@@ -138,6 +138,45 @@ def test_un_fichier_lache_sur_la_page_est_analyse(page):
     assert "lachee.pcap" in page.inner_text("#titre-resultat")
 
 
+def test_un_fichier_trop_gros_n_est_pas_envoye(page):
+    envois = []
+    page.on("request", lambda r: envois.append(r.url) if r.method == "POST" else None)
+    page.evaluate("""() => {
+        const f = new File(["x"], "enorme.pcap");
+        Object.defineProperty(f, "size", { value: 2 ** 31 });
+        document.dispatchEvent(Object.assign(new Event("drop", { cancelable: true }), { dataTransfer: { files: [f] } }));
+    }""")
+    page.wait_for_selector("#erreur:not([hidden])")
+    assert "enorme.pcap" in page.inner_text("#erreur") and "plus de 1 Go" in page.inner_text("#erreur") and envois == []
+
+
+def test_la_page_dit_quand_elle_ne_montre_pas_toutes_les_alertes(page):
+    def trop(route):
+        recu = route.fetch()
+        route.fulfill(response=recu, json=recu.json() | {"alertes_total": 25_000})
+    page.route("**/api/exemples/*", trop)
+    page.locator("#exemples button", has_text="Balayage").click()
+    page.wait_for_selector("#resultat:not([hidden])")
+    assert page.inner_text("#titre-resultat").startswith("25\u202f000 alertes") and "plus sûres" in page.inner_text("#phrase")
+
+
+BORDS = "s => s.map(e => { const r = e.getBoundingClientRect(); return [r.left, r.right, parseFloat(e.style.left), e.textContent] })"
+
+
+def test_une_capture_de_plusieurs_jours_garde_une_frise_lisible(page):
+    """De neuf jours à 136 ans, la plus longue durée qu'un fichier pcap puisse dire : des dates entières, qui ne se touchent pas."""
+    for heure, jours in ((0, 9), (69, 10), (0, 40), (0, 49_710)):  # 69 h : la première date tombe tout près du bord gauche
+        debut = heure * 3_600_000_000 + 1_000_000
+        octets = pcap(connexion(debut=debut) + connexion(debut=debut + jours * 86_400_000_000))
+        page.set_input_files("#fichier", {"name": f"{jours}-jours.pcap", "mimeType": "application/octet-stream", "buffer": octets})
+        page.locator("#titre-resultat", has_text=f"{jours}-jours.pcap").wait_for()
+        axe, dates = page.locator(".axe").bounding_box(), page.locator(".axe span").evaluate_all(BORDS)
+        assert 2 <= len({d[3] for d in dates}) == len(dates) <= 9 and all(len(d[3].split("/")) == 3 for d in dates), dates
+        assert axe["x"] <= dates[0][0] and dates[-1][1] <= axe["x"] + axe["width"] + 0.5, (jours, axe, dates)
+        assert all(a[1] + 6 < b[0] for a, b in zip(dates, dates[1:])), (jours, dates)
+    assert "Du 1er janvier 1970 à 00:00:01 au 7 février 2106 à 00:00:01 (UTC)" in page.inner_text("#phrase")
+
+
 def test_les_captures_du_labo_disent_ce_qui_est_manque(page):
     entier = lambda n: f"{n:,}".replace(",", "\u202f")
     for bouton in page.locator("#exemples button").all():
@@ -157,7 +196,7 @@ def test_les_captures_du_labo_disent_ce_qui_est_manque(page):
 def test_les_heures_de_la_frise_sont_regulieres_et_ne_se_touchent_pas(page):
     page.locator("#exemples button", has_text="Balayage").click()
     page.locator("#titre-resultat").wait_for(state="visible")
-    boites = page.locator(".axe span").evaluate_all("s => s.map(e => { const r = e.getBoundingClientRect(); return [r.left, r.right, parseFloat(e.style.left), e.textContent] })")
+    boites = page.locator(".axe span").evaluate_all(BORDS)
     assert len(boites) >= 2
     assert all(droite + 6 < gauche for (_, droite, *_), (gauche, *_) in zip(boites, boites[1:])), boites
     secondes = [sum(int(x) * 60 ** i for i, x in enumerate(reversed(b[3].split(":")))) for b in boites]

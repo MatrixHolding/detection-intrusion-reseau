@@ -39,7 +39,7 @@
   {
    "porte": "U7",
    "nom": "Bout en bout",
-   "mesure": "183 tests, dont 24 dans un vrai navigateur, 0 raté, 0 sauté",
+   "mesure": "216 tests, dont 30 dans un vrai navigateur, 0 raté, 0 sauté",
    "code": 0
   },
   {
@@ -61,6 +61,6 @@
    "code": 0
   }
  ],
- "tests": 183,
+ "tests": 216,
  "sabotages": 12
 }

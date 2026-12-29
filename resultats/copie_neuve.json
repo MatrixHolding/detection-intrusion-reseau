@@ -3,8 +3,8 @@
  "flux": 210295,
  "ecarts": 0,
  "exemples": [],
- "tests": "171 passed, 6 skipped in 35.16s",
- "secondes": 180,
+ "tests": "204 passed, 6 skipped in 37.97s",
+ "secondes": 168,
  "fausses_avant": 6,
  "fausses_apres": 2,
  "alertes_balayage": 1

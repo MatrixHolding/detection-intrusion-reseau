@@ -8,6 +8,7 @@ const format = (options) => new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", 
 const horloge = format({ hour: "2-digit", minute: "2-digit", second: "2-digit" });
 const minutes = format({ hour: "2-digit", minute: "2-digit" });
 const jourEntier = format({ day: "numeric", month: "long", year: "numeric" });
+const jourCourt = format({ day: "2-digit", month: "2-digit", year: "numeric" });
 const heure = (us) => horloge.format(us / 1000);
 const etroit = matchMedia("(max-width: 960px)");
 
@@ -23,7 +24,7 @@ const FAMILLES = {
 };
 const PAR_PAGE = 100;
 
-let resultat = null, choisie = null, filtre = "", montrees = PAR_PAGE;
+let resultat = null, choisie = null, filtre = "", montrees = PAR_PAGE, tailleMax = Infinity;
 
 function el(balise, proprietes = {}, ...enfants) {
   const e = document.createElement(balise);
@@ -39,7 +40,7 @@ const pluriel = (n, un, plusieurs = un + "s") => `${entier.format(n)} ${n > 1 ? 
 
 // ---------------------------------------------------------------- Lancer une analyse
 
-async function lancer(nom, url, corps) {
+async function lancer(nom, url, corps, taille = 0) {
   const depart = Date.now();
   const boutons = document.querySelectorAll(".bande button, .bande input");
   const dire = () => { $("etat").textContent = `Analyse de ${nom} : ${Math.round((Date.now() - depart) / 1000)} s`; };
@@ -50,6 +51,7 @@ async function lancer(nom, url, corps) {
   dire();
   const compteur = setInterval(dire, 1000);
   try {
+    if (taille > tailleMax) throw new Error("capture de plus de 1 Go, à analyser avec « ids detecter »");
     const reponse = await fetch(url, { method: "POST", body: corps });
     const donnees = await reponse.json().catch(() => ({}));
     if (!reponse.ok) throw new Error(donnees.erreur ?? `le serveur a répondu ${reponse.status}`);
@@ -71,7 +73,7 @@ function deposer(fichier) {
   presser(null);
   const corps = new FormData();
   corps.append("capture", fichier);
-  lancer(fichier.name, "/api/analyser", corps);
+  lancer(fichier.name, "/api/analyser", corps, fichier.size);
 }
 
 function presser(bouton) {
@@ -91,7 +93,7 @@ function afficher(r) {
   filtre = "";
   montrees = PAR_PAGE;
   document.body.classList.add("lu");
-  const n = r.alertes.length;
+  const n = r.alertes_total;
   $("titre-resultat").textContent = `${n ? pluriel(n, "alerte") : "Aucune alerte"} dans ${r.verite ? `le ${r.nom[0].toLowerCase()}${r.nom.slice(1)}` : r.nom}`;
   $("phrase").replaceChildren(...phrase(r));
   $("lecture").hidden = !n;
@@ -104,7 +106,9 @@ function afficher(r) {
 
 function phrase(r) {
   const b = (t) => el("b", { textContent: t });
-  const duree = ` Le ${jourEntier.format(r.debut / 1000)}, de ${heure(r.debut)} à ${heure(r.fin)} (UTC).`;
+  const [jour, dernier] = [r.debut, r.fin].map((us) => jourEntier.format(us / 1000).replace(/^1 /, "1er "));
+  const duree = jour === dernier ? ` Le ${jour}, de ${heure(r.debut)} à ${heure(r.fin)} (UTC).` : ` Du ${jour} à ${heure(r.debut)} au ${dernier} à ${heure(r.fin)} (UTC).`;
+  const coupe = r.alertes_total > r.alertes.length ? ` Trop d'alertes pour les montrer toutes : voici les ${entier.format(r.alertes.length)} plus sûres.` : "";
   if (r.verite) {
     const v = r.verite;
     const attaques = v.attaques
@@ -117,15 +121,15 @@ function phrase(r) {
   const labo = !r.labo ? [] : r.labo.trouvees
     ? [b(`${pluriel(r.labo.trouvees, "flux d'attaque signalé", "flux d'attaque signalés")} sur ${entier.format(r.labo.attaques)}`), " envoyés dans le labo. "]
     : [b(`${pluriel(r.labo.attaques, "flux d'attaque manqué", "flux d'attaque manqués")}`), " : l'attaque jouée dans le labo n'est pas reconnue. "];
-  return [...labo, b(`${pluriel(r.juges, "flux jugé", "flux jugés")}`), ` en ${decimal.format(r.secondes)} s, ${entier.format(r.flux_en_alerte)} en alerte.`, muets, duree];
+  return [...labo, b(`${pluriel(r.juges, "flux jugé", "flux jugés")}`), ` en ${decimal.format(r.secondes)} s, ${entier.format(r.flux_en_alerte)} en alerte.`, coupe, muets, duree];
 }
 
 // ---------------------------------------------------------------- La frise
 
 function graduations(debut, fin, largeur) {
-  const s = (fin - debut) / 1e6, place = (p) => Math.min(8, largeur / (p < 60 ? 98 : 74));
-  const pas = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200, 86400].find((p) => s / p <= place(p)) ?? 86400;
-  const ecrire = pas < 60 ? horloge : minutes, sortie = [];
+  const s = (fin - debut) / 1e6, place = (p) => Math.min(8, largeur / (p < 60 ? 98 : p < 86400 ? 74 : 136));
+  const pas = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200, 86400].find((p) => s / p <= place(p)) ?? 86400 * Math.ceil(s / 86400 / place(86400));
+  const ecrire = pas < 60 ? horloge : pas < 86400 ? minutes : jourCourt, sortie = [];
   for (let t = Math.ceil(debut / 1e6 / pas) * pas; t * 1e6 <= fin; t += pas) sortie.push([t * 1e6, ecrire.format(t * 1000)]);
   return sortie.length ? sortie : [[debut, heure(debut)]];
 }
@@ -166,7 +170,7 @@ function dessinerFrise(r) {
   const axe = el("div", { className: "axe" });
   boite.append(axe);
   axe.append(...graduations(debut, fin, axe.clientWidth || 360).map(([t, texte]) => {
-    const part = (t - debut) / (fin - debut), bord = 36 / (axe.clientWidth || 360);
+    const part = (t - debut) / (fin - debut), bord = (texte.length > 8 ? 46 : 36) / (axe.clientWidth || 360);
     return el("span", { textContent: texte, className: part < bord ? "debut" : part > 1 - bord ? "fin" : "", style: { left: x(t) } });
   }));
 
@@ -315,6 +319,7 @@ for (const type of ["dragover", "dragleave", "drop"]) {
 }
 
 const modele = await (await fetch("/api/modele")).json();
+tailleMax = modele.taille_max;
 $("exemples").append(...modele.exemples.map((e) => choix(e.nom, e.contenu, () => lancer(e.nom, `/api/exemples/${encodeURIComponent(e.fichier)}`))));
 $("jours").append(...modele.jours.map((j) => choix(j.jour[0].toUpperCase() + j.jour.slice(1), j.contenu, () => lancer(j.jour, `/api/rejeu/${j.jour}`))));
 document.querySelector('[aria-labelledby="t-labo"]').hidden = !modele.exemples.length;

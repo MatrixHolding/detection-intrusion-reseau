@@ -86,6 +86,9 @@ def test_le_controle_du_rapport_voit_un_chiffre_tape(tmp_path, monkeypatch):
     import rapport
     (tmp_path / "sections").mkdir()
     (tmp_path / "sections" / "x.tex").write_text("En 2017, CIC-IDS2017 compte \\val{flux}~flux.\nOn en trouve 97,3~\\% (% 12 en commentaire)\nsoit \\src{12} de plus, \\val[lettres]{absente1}.\n", encoding="utf-8")
+    (tmp_path / "resultats").mkdir()
+    (tmp_path / "resultats" / "resultats.json").write_text('{"flux": {}}', encoding="utf-8")  # une copie neuve n'a pas encore de résultats
     monkeypatch.setattr(rapport, "RAPPORT", tmp_path)
+    monkeypatch.setattr(rapport, "RACINE", tmp_path)
     assert [t.split(" ")[0] for t in rapport.chiffres_tapes()] == ["x.tex:2"]
     assert "absente1" in rapport.cles_inconnues()

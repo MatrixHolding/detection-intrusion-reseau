@@ -75,8 +75,8 @@ def test_alertes_en_rejeu_dites_justes_ou_fausses(petit_modele, flux_fabriques):
     d, n = Detecteur(petit_modele), 6
     X = np.repeat(flux_fabriques[0][flux_fabriques[1] == CLASSES.index("Balayage")][:1], n, 0)
     df = pd.DataFrame({"ts": T0 + np.arange(n) * 1000, "src": ["a", "a", "a", "b", "b", "b"], "dst": "c", "dport": 80, "Protocol": 6, "Flow Duration": 10})
-    alertes = d.alertes(df, d.juger(X), X, attaque=np.array([1, 0, 0, 0, 0, 0], bool))
-    assert {a["source"]: a["juste"] for a in alertes} == {"a": True, "b": False}
+    alertes, total = d.alertes(df, d.juger(X), X, attaque=np.array([1, 0, 0, 0, 0, 0], bool))
+    assert {a["source"]: a["juste"] for a in alertes} == {"a": True, "b": False} and total == 2
 
 
 @pytest.mark.parametrize("valeur, unite, texte", [

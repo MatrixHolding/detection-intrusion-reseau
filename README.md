@@ -50,6 +50,8 @@ uv run --frozen ids detecter labo/captures/balayage.pcap          # code 0 rien 
 sudo tcpdump -i en0 -U -w - | uv run --frozen ids ecouter -       # trafic en direct, Mac et Linux ; seul tcpdump a les droits
 ```
 
+La page prend un fichier de 1 Go au plus. `ids detecter` accepte plus gros, jusqu'à 600 000 flux. Au-delà il refuse le fichier, et `ids ecouter grosse.pcap` le lit petit à petit, sans remplir la mémoire.
+
 Les tests, dont ceux dans un vrai navigateur :
 
 ```sh

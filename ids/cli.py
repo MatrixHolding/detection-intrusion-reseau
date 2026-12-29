@@ -14,10 +14,13 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
-from ids.flux import Assembleur, CaptureIllisible, decoder, lire_trames
+from ids.flux import DELAI_FLUX, Assembleur, CaptureIllisible, decoder, lire_trames
 from ids.variables import en_phrase
 
 PERIODE = 5_000_000  # en direct, les flux finis sont jugés toutes les 5 s de capture
+MINUTE = 60_000_000
+OUVERTS_MAX = 500_000  # en direct, flux suivis à la fois : des adresses inventées en masse rempliraient la mémoire
+FINIS_MAX = 50_000  # en direct, flux finis gardés avant d'être jugés
 
 
 def _heure(us: int) -> str:
@@ -54,7 +57,8 @@ def detecter(args) -> int:
     else:
         seuls = f" ({r['un_paquet']} d'un seul paquet, non jugés)" if r["un_paquet"] else ""
         print(f"{r['nom']} : {_compte(r['trames'], 'trame')}, {_compte(r['flux'], 'flux')}{seuls} en {_nombre(r['secondes'])} s, "
-              f"{_nombre(r['flux_en_alerte'])} en alerte, {_compte(len(r['alertes']), 'alerte')} à lire")
+              f"{_nombre(r['flux_en_alerte'])} en alerte, {_compte(r['alertes_total'], 'alerte')} à lire"
+              + (f", voici les {_nombre(len(r['alertes']))} plus sûres" if r["alertes_total"] > len(r["alertes"]) else ""))
         for a in r["alertes"]:
             print("\n" + _lignes(a))
     return 1 if r["alertes"] else 0
@@ -64,40 +68,53 @@ def ecouter(args) -> int:
     from ids.detecter import Detecteur
 
     detecteur, assembleur, finis = Detecteur(), Assembleur(), []
-    dernier, vus, total = None, {}, 0
+    dernier, vus, total, sature, coupure = None, {}, 0, False, None
 
     def juger() -> None:
         """Une alerte est affichée une fois par source, cible et fenêtre de 60 s ; la suite n'est que comptée."""
         nonlocal total
-        for a in sorted(detecteur.analyser_flux(finis)["alertes"], key=lambda a: a["debut"]):
+        r = detecteur.analyser_flux(finis)
+        for a in sorted(r["alertes"], key=lambda a: a["debut"]):
             cle = (a["source"], a["cible"])
-            if a["debut"] - vus.get(cle, -10**18) > 60_000_000:
+            if a["debut"] - vus.get(cle, -10**18) > MINUTE:
                 vus[cle] = a["debut"]
                 total += 1
                 print(_lignes(a), flush=True)
+        if reste := r["alertes_total"] - len(r["alertes"]):
+            print(f"trop d'alertes à la fois : {_nombre(reste)} moins sûres ne sont pas affichées", file=sys.stderr, flush=True)
         finis.clear()
+        for cle in [c for c, debut in vus.items() if abs(dernier - debut) > DELAI_FLUX + MINUTE]:  # plus aucun flux à venir n'est aussi ancien
+            del vus[cle]
 
     print("écoute en cours, Ctrl-C pour arrêter", file=sys.stderr, flush=True)
     try:
         for ts, lien, octets in lire_trames(args.entree):
-            dernier = ts if dernier is None else dernier
             paquet = decoder(ts, lien, octets)
+            dernier = ts if dernier is None else dernier
             if paquet is not None and (fini := assembleur.ajouter(paquet)) is not None:
                 finis.append(fini)
-            if ts - dernier >= PERIODE:
+            if len(assembleur.ouverts) > OUVERTS_MAX:
+                if not sature:
+                    print("trop de flux à la fois : les plus anciens sont jugés avant leur fin", file=sys.stderr, flush=True)
+                sature = True
+                finis += assembleur.alleger(OUVERTS_MAX // 10 + 1)
+            if abs(ts - dernier) >= PERIODE or len(finis) >= FINIS_MAX:  # abs : une horloge remise à l'heure ne fait pas taire l'écoute
+                dernier = ts
                 finis += assembleur.expirer(ts)
                 juger()
-                dernier = ts
     except KeyboardInterrupt:
         pass
     except CaptureIllisible as e:
-        if dernier is None:  # rien n'a jamais été lu : ce n'est pas un arrêt, c'est une panne
-            print(f"capture illisible : {e}", file=sys.stderr)
-            return 3
+        coupure = e
+    if dernier is None:  # rien n'a jamais été lu : ce n'est pas « rien à signaler »
+        print(f"capture illisible : {coupure or 'aucune trame reçue'}", file=sys.stderr, flush=True)
+        return 3
     finis += assembleur.vider()
     juger()
+    if coupure:  # la suite n'a pas été lue : ce n'est pas « rien à signaler »
+        print(f"écoute arrêtée avant la fin : {coupure}", file=sys.stderr)
     print(_compte(total, "alerte"), file=sys.stderr)
-    return 1 if total else 0
+    return 1 if total else 3 if coupure else 0
 
 
 def servir(args) -> int:
@@ -114,7 +131,7 @@ def servir(args) -> int:
             await super().startup(sockets)
             print(f"La page est prête : http://127.0.0.1:{args.port}", flush=True)
 
-    serveur = Serveur(uvicorn.Config("ids.serveur:app", host="127.0.0.1", port=args.port, log_level="warning"))
+    serveur = Serveur(uvicorn.Config("ids.serveur:app", host="127.0.0.1", port=args.port, log_level="warning", server_header=False))
     try:
         serveur.run()
     except KeyboardInterrupt:
