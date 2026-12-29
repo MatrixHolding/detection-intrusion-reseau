@@ -684,7 +684,7 @@
   ]
  },
  "A-logistique-exactitude": {
-  "valeur": "99,9",
+  "valeur": "99,90",
   "source": [
    "resultats/test_A.json",
    "resultats/test_B.json"
@@ -1104,7 +1104,7 @@
   ]
  },
  "A-isolation-exactitude": {
-  "valeur": "75,3",
+  "valeur": "75,30",
   "source": [
    "resultats/test_A.json",
    "resultats/test_B.json"
@@ -1636,7 +1636,7 @@
   ]
  },
  "B-xgboost-budget": {
-  "valeur": "99,3",
+  "valeur": "99,30",
   "source": [
    "resultats/test_A.json",
    "resultats/test_B.json"
@@ -1671,7 +1671,7 @@
   ]
  },
  "B-xgboost-manqueesBudget": {
-  "valeur": "0,7",
+  "valeur": "0,70",
   "source": [
    "resultats/test_A.json",
    "resultats/test_B.json"
@@ -1720,7 +1720,7 @@
   ]
  },
  "B-neurones-budget": {
-  "valeur": "94,1",
+  "valeur": "94,10",
   "source": [
    "resultats/test_A.json",
    "resultats/test_B.json"
@@ -1755,7 +1755,7 @@
   ]
  },
  "B-neurones-manqueesBudget": {
-  "valeur": "5,9",
+  "valeur": "5,90",
   "source": [
    "resultats/test_A.json",
    "resultats/test_B.json"
@@ -2035,7 +2035,7 @@
   ]
  },
  "B-arbre-neufs-rappel": {
-  "valeur": "99,3",
+  "valeur": "99,30",
   "source": [
    "resultats/test_A.json",
    "resultats/test_B.json"
@@ -2857,7 +2857,7 @@
   ]
  },
  "C-autoencodeur-Balayage-usuel": {
-  "valeur": "99",
+  "valeur": "99,0",
   "source": [
    "resultats/test_B.json",
    "resultats/test_C.json"
@@ -2885,7 +2885,7 @@
   ]
  },
  "C-autoencodeur-Balayage-un_pour_cent": {
-  "valeur": "99",
+  "valeur": "99,0",
   "source": [
    "resultats/test_B.json",
    "resultats/test_C.json"
@@ -2927,7 +2927,7 @@
   ]
  },
  "C-xgboost-DoS-un_pour_cent": {
-  "valeur": "96",
+  "valeur": "96,0",
   "source": [
    "resultats/test_B.json",
    "resultats/test_C.json"
@@ -3067,7 +3067,7 @@
   ]
  },
  "C-xgboost-DDoS-usuel": {
-  "valeur": "44",
+  "valeur": "44,0",
   "source": [
    "resultats/test_B.json",
    "resultats/test_C.json"
@@ -3081,7 +3081,7 @@
   ]
  },
  "C-xgboost-DDoS-budget": {
-  "valeur": "3",
+  "valeur": "3,0",
   "source": [
    "resultats/test_B.json",
    "resultats/test_C.json"
@@ -3767,7 +3767,7 @@
   ]
  },
  "C-xgboost-Infiltration-un_pour_cent": {
-  "valeur": "25",
+  "valeur": "25,0",
   "source": [
    "resultats/test_B.json",
    "resultats/test_C.json"
@@ -3823,7 +3823,7 @@
   ]
  },
  "C-isolation-Infiltration-usuel": {
-  "valeur": "25",
+  "valeur": "25,0",
   "source": [
    "resultats/test_B.json",
    "resultats/test_C.json"
@@ -3851,7 +3851,7 @@
   ]
  },
  "C-isolation-Infiltration-un_pour_cent": {
-  "valeur": "25",
+  "valeur": "25,0",
   "source": [
    "resultats/test_B.json",
    "resultats/test_C.json"
@@ -4264,7 +4264,7 @@
   ]
  },
  "D-logistique-usuel-DoS GoldenEye - Attempted": {
-  "valeur": "15",
+  "valeur": "15,0",
   "source": [
    "resultats/test_B.json",
    "resultats/test_D.json"
@@ -4278,7 +4278,7 @@
   ]
  },
  "D-logistique-usuel-DoS Slowloris - Attempted": {
-  "valeur": "2",
+  "valeur": "2,0",
   "source": [
    "resultats/test_B.json",
    "resultats/test_D.json"
@@ -4985,7 +4985,7 @@
   ]
  },
  "D-neurones-recale-DoS Slowloris": {
-  "valeur": "29",
+  "valeur": "29,0",
   "source": [
    "resultats/test_B.json",
    "resultats/test_D.json"
@@ -5027,7 +5027,7 @@
   ]
  },
  "D-isolation-usuel-DoS GoldenEye": {
-  "valeur": "4",
+  "valeur": "4,0",
   "source": [
    "resultats/test_B.json",
    "resultats/test_D.json"
@@ -5726,7 +5726,7 @@
   ]
  },
  "UNSW-NB15-logistique-taux": {
-  "valeur": "33",
+  "valeur": "33,0",
   "source": [
    "resultats/bancs.json"
   ]
@@ -5882,7 +5882,7 @@
   ]
  },
  "UNSW-NB15-foret-taux": {
-  "valeur": "31",
+  "valeur": "31,0",
   "source": [
    "resultats/bancs.json"
   ]
@@ -5948,7 +5948,7 @@
   ]
  },
  "UNSW-NB15-xgboost-exactitude": {
-  "valeur": "87",
+  "valeur": "87,0",
   "source": [
    "resultats/bancs.json"
   ]
@@ -6062,7 +6062,7 @@
   ]
  },
  "NSL-KDD-isolation-exactitude": {
-  "valeur": "77",
+  "valeur": "77,0",
   "source": [
    "resultats/bancs.json"
   ]
@@ -6074,7 +6074,7 @@
   ]
  },
  "NSL-KDD-isolation-taux": {
-  "valeur": "4",
+  "valeur": "4,0",
   "source": [
    "resultats/bancs.json"
   ]

@@ -43,7 +43,7 @@ def chiffres_tapes() -> list[str]:
 
 def cles_inconnues() -> list[str]:
     connues = set(json.loads((RACINE / "resultats" / "resultats.json").read_text(encoding="utf-8")))
-    return sorted({c for f in RAPPORT.glob("sections/*.tex") for c in re.findall(r"\\val\{([^}]*)\}", f.read_text(encoding="utf-8"))} - connues)
+    return sorted({c for f in RAPPORT.glob("sections/*.tex") for c in re.findall(r"\\val(?:\[[^]]*\])?\{([^}]*)\}", f.read_text(encoding="utf-8"))} - connues)
 
 
 def controler() -> tuple[int, str]:

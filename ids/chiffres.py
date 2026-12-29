@@ -10,6 +10,7 @@ garde, pour chaque clé, la valeur écrite et les fichiers de mesure dont elle v
 from __future__ import annotations
 
 import json
+import re
 import sys
 from importlib.metadata import version
 
@@ -38,12 +39,11 @@ def nombre(v: float, decimales: int | None = None) -> str:
 
 
 def pourcent(p: float, decimales: int = 2) -> str:
-    """Part en pour cent, sans jamais arrondir à 100 ou à 0 ce qui ne l'est pas."""
+    """Part en pour cent, toujours avec le même nombre de décimales, sans jamais arrondir à 100 ou à 0 ce qui ne l'est pas."""
     v = 100 * p
     while decimales < 6 and (round(v, decimales) == 100 and v < 100 or round(v, decimales) == 0 and v > 0):
         decimales += 1
-    texte = nombre(v, decimales)
-    return texte.rstrip("0").rstrip(",") if "," in texte else texte
+    return nombre(v, 0 if v in (0, 100) else decimales)
 
 
 def duree(us: float) -> str:
@@ -55,6 +55,11 @@ def duree(us: float) -> str:
 
 def protege(texte: str) -> str:
     return texte.replace("&", r"\&").replace("%", r"\%").replace("_", r"\_").replace("#", r"\#")
+
+
+def insecable(texte: str) -> str:
+    """Une phrase déjà écrite : ses grands nombres et ses pourcentages ne se coupent pas en fin de ligne."""
+    return re.sub(r" (?=\\%)", "~", re.sub(r"(?<=\d) (?=\d{3}(?!\d))", r"\\,", texte))
 
 
 def poser(**cles) -> None:
@@ -177,7 +182,7 @@ def erreurs() -> None:
 
 
 def en_clair(reglage: dict) -> str:
-    noms = {"C": "C", "max_depth": "profondeur", "min_samples_leaf": "flux par feuille", "profondeur": "profondeur", "couches": "couches", "echantillon": "échantillon", "goulot": "goulot"}
+    noms = {"C": "C =", "max_depth": "profondeur", "min_samples_leaf": "flux par feuille", "profondeur": "profondeur", "couches": "couches", "echantillon": "échantillon", "goulot": "goulot"}
     return ", ".join(f"{noms[k]} {'libre' if v is None else ' / '.join(map(str, v)) if isinstance(v, (list, tuple)) else nombre(v, 1 if isinstance(v, float) and v < 1 else 0)}"
                      for k, v in reglage.items()) or "aucun"
 
@@ -500,7 +505,7 @@ def verification() -> None:
 def acceptation() -> None:
     u = lire("uat")
     etat = {0: "tenu", 1: "manqué", 3: "non mesuré"}
-    tableau("uat", "lP{4.1cm}Lr", ["", "Contrôle", "Mesure", ""], [[protege(x["porte"]), protege(x["nom"]), protege(x["mesure"]), etat[x["code"]]] for x in u["portes"]])
+    tableau("uat", "lP{4.1cm}Lr", ["", "Contrôle", "Mesure", ""], [[protege(x["porte"]), protege(x["nom"]), insecable(protege(x["mesure"])), etat[x["code"]]] for x in u["portes"]])
     poser(uatTenus=sum(x["code"] == 0 for x in u["portes"]), uatTotal=len(u["portes"]), testsTotal=u["tests"], sabotages=u["sabotages"])
 
 

@@ -17,7 +17,7 @@ def test_un_nombre_s_ecrit_a_la_francaise(v, ecrit):
 def test_cent_et_zero_ne_s_ecrivent_que_s_ils_sont_exacts():
     assert pourcent(1) == "100" and pourcent(0) == "0"
     assert pourcent(0.99998) == "99,998" and pourcent(0.00001) == "0,001"
-    assert pourcent(0.9973) == "99,73" and pourcent(0.5) == "50"
+    assert pourcent(0.9973) == "99,73" and pourcent(0.5) == "50,00"
 
 
 def test_un_f1_presque_parfait_garde_ses_decimales():
@@ -85,6 +85,7 @@ def test_le_controle_du_rapport_voit_un_chiffre_tape(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(chiffres.RACINE / "uat"))
     import rapport
     (tmp_path / "sections").mkdir()
-    (tmp_path / "sections" / "x.tex").write_text("En 2017, CIC-IDS2017 compte \\val{flux}~flux.\nOn en trouve 97,3~\\% (% 12 en commentaire)\nsoit \\src{12} de plus.\n", encoding="utf-8")
+    (tmp_path / "sections" / "x.tex").write_text("En 2017, CIC-IDS2017 compte \\val{flux}~flux.\nOn en trouve 97,3~\\% (% 12 en commentaire)\nsoit \\src{12} de plus, \\val[lettres]{absente1}.\n", encoding="utf-8")
     monkeypatch.setattr(rapport, "RAPPORT", tmp_path)
     assert [t.split(" ")[0] for t in rapport.chiffres_tapes()] == ["x.tex:2"]
+    assert "absente1" in rapport.cles_inconnues()

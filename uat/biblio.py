@@ -1,4 +1,4 @@
-"""Relit chaque DOI de la bibliographie sur Crossref : titre, année, auteurs, volume, numéro et pages.
+"""Relit chaque DOI de la bibliographie sur Crossref : titre, année, auteurs, volume, numéro, pages ou numéro d'article.
 
     python uat/biblio.py      écrit resultats/bibliographie.json (code 3 si Crossref ne répond pas)
 """
@@ -46,7 +46,7 @@ def ecarts(d: dict, m: dict) -> list[str]:
     r = [] if t.startswith(mien) or mien.startswith(t) else [f"titre : {m['title'][0]}"]
     r += [] if int(d["date"]) in annees else [f"année : {sorted(annees)}"]
     r += [] if auteurs == [plat(a.split(",")[0]) for a in d["author"].split(" and ")] else [f"auteurs : {auteurs}"]
-    for cle, eux in (("volume", m.get("volume")), ("number", m.get("issue")), ("pages", m.get("page"))):
+    for cle, eux in (("volume", m.get("volume")), ("number", m.get("issue")), ("pages", m.get("page")), ("eid", m.get("article-number"))):
         if eux and d.get(cle) and plat(d[cle]).replace(" ", "") != plat(eux).replace(" ", ""):
             r.append(f"{cle} : {eux}")
     return r
